@@ -41,36 +41,22 @@ const metaJson = JSON.stringify(
 
     <!-- Dynamic file tabs (opened from the Explorer) -->
     <div class="tabbar">
-      <div class="tabbar__tabs" role="tablist">
+      <div class="tabbar__tabs" role="tablist" aria-label="Open files">
         {
           first && (
-            <button class="tab" role="tab" data-file-tab={first.id} aria-selected="true" style={first.accent ? `--tab-accent:${first.accent}` : undefined}>
+            <button class="tab" role="tab" id={`tab-${first.id}`} data-file-tab={first.id} aria-controls={`panel-${first.id}`} aria-keyshortcuts="Delete Alt+Shift+ArrowLeft Alt+Shift+ArrowRight" aria-selected="true" style={first.accent ? `--tab-accent:${first.accent}` : undefined}>
               <span class="tab__name">{first.filename}</span>
-              <span class="tab__close" data-close aria-label="Close">&times;</span>
+              <span class="tab__close" data-close title="Close (Delete)" aria-hidden="true">&times;</span>
             </button>
           )
         }
-      </div>
-      <div class="tabbar__actions">
-        <button class="icon-btn" data-sidebar-toggle aria-label="Toggle sidebar">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-            <path d="M9 4v16"></path>
-          </svg>
-        </button>
-        <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"></path>
-          </svg>
-        </button>
       </div>
     </div>
 
     <!-- Active file body -->
     <div class="editor__body" id="editor-body" data-watermark={first?.watermark ?? ''}>
-      <div class="editor__empty" data-show="false">
-        <p class="code-comment">// no file open — pick one from the Explorer in the sidebar.</p>
+      <div class="editor__empty" data-show="false" tabindex="-1">
+        <p class="code-comment">// no file open, pick one from the Explorer in the sidebar.</p>
       </div>
       <slot name="files" />
     </div>
@@ -80,6 +66,8 @@ const metaJson = JSON.stringify(
 <script type="application/json" id="files-meta" set:html={metaJson}></script>
 
 <script>
+  import { sortableTabs, tablistKeys } from '@/scripts/tabs.js';
+
   const editor = document.querySelector('[data-editor]');
   const tabsContainer = document.querySelector('.tabbar__tabs');
   const body = document.getElementById('editor-body');
@@ -94,7 +82,7 @@ const metaJson = JSON.stringify(
   const panels = () => Array.from(document.querySelectorAll('.file[data-file]'));
 
   // Clone a file's content from its <template> the first time it opens (keeps
-  // the live DOM tiny — only the active/open files exist as real nodes).
+  // the live DOM tiny: only the active/open files exist as real nodes).
   function ensurePanel(id) {
     let panel = document.querySelector(`.file[data-file="${CSS.escape(id)}"]`);
     if (panel) return panel;
@@ -103,6 +91,10 @@ const metaJson = JSON.stringify(
     panel = document.createElement('div');
     panel.className = 'file';
     panel.dataset.file = id;
+    panel.id = `panel-${id}`;
+    panel.tabIndex = 0;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', `tab-${id}`);
     panel.hidden = true;
     panel.appendChild(tpl.content.cloneNode(true));
     body.appendChild(panel);
@@ -119,13 +111,18 @@ const metaJson = JSON.stringify(
 
   function activate(id) {
     if (!tabsContainer) return;
-    Array.from(tabsContainer.querySelectorAll('[data-file-tab]')).forEach((t) =>
-      t.setAttribute('aria-selected', String(t.dataset.fileTab === id)));
+    Array.from(tabsContainer.querySelectorAll('[data-file-tab]')).forEach((t) => {
+      const selected = t.dataset.fileTab === id;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
     panels().forEach((f) => { f.hidden = f.dataset.file !== id; });
     if (body) body.dataset.watermark = metaById[id]?.watermark || '';
-    treeItems.forEach((t) => t.classList.toggle('is-active', t.dataset.fileOpen === id));
+    treeItems.forEach((t) => t.setAttribute('aria-current', String(t.dataset.fileOpen === id)));
     setEmpty(false);
+    // The editor body scrolls on desktop, the document on mobile.
     body?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
     saveState();
   }
 
@@ -137,7 +134,10 @@ const metaJson = JSON.stringify(
     if (!tab) {
       tab = document.createElement('button');
       tab.className = 'tab';
+      tab.id = `tab-${id}`;
       tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', `panel-${id}`);
+      tab.setAttribute('aria-keyshortcuts', 'Delete Alt+Shift+ArrowLeft Alt+Shift+ArrowRight');
       tab.dataset.fileTab = id;
       if (m.accent) tab.style.setProperty('--tab-accent', m.accent);
       const name = document.createElement('span');
@@ -146,7 +146,8 @@ const metaJson = JSON.stringify(
       const close = document.createElement('span');
       close.className = 'tab__close';
       close.dataset.close = '';
-      close.setAttribute('aria-label', 'Close');
+      close.title = 'Close (Delete)';
+      close.setAttribute('aria-hidden', 'true');
       close.textContent = '\u00d7';
       tab.append(name, close);
       tabsContainer.appendChild(tab);
@@ -160,9 +161,10 @@ const metaJson = JSON.stringify(
     const tab = tabsContainer.querySelector(`[data-file-tab="${CSS.escape(id)}"]`);
     if (!tab) return;
     const wasActive = tab.getAttribute('aria-selected') === 'true';
+    const hadFocus = tab.contains(document.activeElement);
     const next = tab.nextElementSibling || tab.previousElementSibling;
     tab.remove();
-    // Free the DOM for closed files (readme is the live default — keep it).
+    // Free the DOM for closed files (readme is the live default, keep it).
     const panel = document.querySelector(`.file[data-file="${CSS.escape(id)}"]`);
     if (panel && id !== 'readme') panel.remove();
     if (wasActive) {
@@ -170,11 +172,12 @@ const metaJson = JSON.stringify(
         activate(next.dataset.fileTab);
       } else {
         panels().forEach((f) => (f.hidden = true));
-        treeItems.forEach((t) => t.classList.remove('is-active'));
+        treeItems.forEach((t) => t.setAttribute('aria-current', 'false'));
         if (body) body.dataset.watermark = '';
         setEmpty(true);
       }
     }
+    if (hadFocus) (tabsContainer.querySelector('[aria-selected="true"]') || emptyEl)?.focus();
     saveState();
   }
 
@@ -186,6 +189,13 @@ const metaJson = JSON.stringify(
     if (target.closest('[data-close]')) closeTab(tab.dataset.fileTab);
     else activate(tab.dataset.fileTab);
   });
+  tabsContainer?.addEventListener('keydown', (e) => {
+    if (e.key === 'Delete' && e.target.dataset.fileTab) closeTab(e.target.dataset.fileTab);
+  });
+  if (tabsContainer) {
+    tablistKeys(tabsContainer, (tab) => activate(tab.dataset.fileTab));
+    sortableTabs(tabsContainer, saveState);
+  }
 
   // Explorer: toggle folders, open files.
   document.addEventListener('click', (e) => {
@@ -193,13 +203,20 @@ const metaJson = JSON.stringify(
     const folderLabel = target.closest('.tree-folder__label');
     if (folderLabel) {
       const folder = folderLabel.closest('.tree-folder');
-      if (folder) folder.dataset.collapsed = folder.dataset.collapsed === 'true' ? 'false' : 'true';
+      if (folder) {
+        const expanded = folder.dataset.collapsed === 'true';
+        folder.dataset.collapsed = String(!expanded);
+        folderLabel.setAttribute('aria-expanded', String(expanded));
+      }
       return;
     }
     const fileBtn = target.closest('[data-file-open]');
     if (fileBtn && fileBtn.dataset.fileOpen) {
       openFile(fileBtn.dataset.fileOpen);
-      if (window.matchMedia('(max-width: 860px)').matches) editor?.setAttribute('data-sidebar', '');
+      if (editor?.dataset.sidebar === 'open') {
+        setSidebar('');
+        tabsContainer?.querySelector('[aria-selected="true"]')?.focus();
+      }
     }
   });
 
@@ -213,32 +230,93 @@ const metaJson = JSON.stringify(
     }),
   );
 
-  // Sidebar collapse (desktop) / open (mobile)
-  document.querySelectorAll('[data-sidebar-toggle]').forEach((b) =>
+  // Sidebar: '' is open on desktop and closed on mobile, 'collapsed' leaves only the
+  // desktop rail, 'open' is the mobile drawer.
+  const mobile = window.matchMedia('(max-width: 860px)');
+  const sidebar = document.getElementById('sidebar');
+  const behindDrawer = document.querySelectorAll('.editor__main, #music-root');
+
+  const main = document.querySelector('.editor__main');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let slide = null;
+
+  // Desktop: the layout jumps to its final width once, then the editor slides from where
+  // it was, covering or uncovering the sidebar. Starting from the current position keeps
+  // it smooth when toggled again halfway.
+  function slideEditor(changeLayout, duration) {
+    const from = main.getBoundingClientRect().left;
+    changeLayout();
+    slide?.cancel();
+    const dx = from - main.getBoundingClientRect().left;
+    if (!dx || reduceMotion.matches) return;
+    slide = main.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], {
+      duration,
+      easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
+    });
+  }
+
+  function setSidebar(state) {
+    if (!editor) return;
+    const change = () => { editor.dataset.sidebar = state; };
+    if (mobile.matches) change();
+    else slideEditor(change, state === 'collapsed' ? 200 : 250);
+    const visible = mobile.matches ? state === 'open' : state !== 'collapsed';
+    document.querySelectorAll('button[data-sidebar-toggle]').forEach((b) => b.setAttribute('aria-expanded', String(visible)));
+    behindDrawer.forEach((el) => { el.inert = state === 'open'; });
+  }
+
+  function closeDrawer() {
+    setSidebar('');
+    document.querySelector('.mobilebar [data-sidebar-toggle]')?.focus();
+  }
+
+  function toggleSidebar() {
+    const state = editor?.dataset.sidebar;
+    if (state === 'open') return closeDrawer();
+    if (mobile.matches) {
+      setSidebar('open');
+      sidebar?.querySelector('.side-tab[aria-selected="true"]')?.focus();
+      return;
+    }
+    // The panel's own close button disappears with it, so hand focus to the rail.
+    const hadFocus = sidebar?.querySelector('.side-full')?.contains(document.activeElement);
+    const collapse = state !== 'collapsed';
+    setSidebar(collapse ? 'collapsed' : '');
+    if (hadFocus) sidebar.querySelector('.side-rail [data-sidebar-toggle]')?.focus();
+  }
+
+  document.querySelectorAll('[data-sidebar-toggle]').forEach((b) => b.addEventListener('click', toggleSidebar));
+  document.querySelectorAll('[data-rail-expand]').forEach((b) =>
     b.addEventListener('click', () => {
-      if (!editor) return;
-      const isMobile = window.matchMedia('(max-width: 860px)').matches;
-      const cur = editor.getAttribute('data-sidebar') || '';
-      if (isMobile) editor.setAttribute('data-sidebar', cur === 'open' ? '' : 'open');
-      else editor.setAttribute('data-sidebar', cur === 'collapsed' ? '' : 'collapsed');
+      setSidebar('');
+      sidebar?.querySelector(`[data-side-tab="${b.dataset.railExpand}"]`)?.focus();
     }),
   );
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && editor?.dataset.sidebar === 'open') closeDrawer();
+  });
+  mobile.addEventListener('change', () => setSidebar(''));
+  setSidebar('');
 
-  // Restore the last session (open tabs + active file), else deep-link, else first file.
-  let restored = false;
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-    if (saved && Array.isArray(saved.open) && saved.open.length) {
-      saved.open.filter((id) => metaById[id]).forEach((id) => openFile(id));
-      const active = saved.active && metaById[saved.active] ? saved.active : saved.open[0];
-      if (active) activate(active);
-      restored = true;
-    }
-  } catch (e) {}
-
-  if (!restored) {
-    const hash = location.hash.replace('#file-', '');
-    const initial = hash && metaById[hash] ? hash : metaList[0]?.id;
-    if (initial) openFile(initial);
+  // Restore the last session, then let a #file-<id> link open on top of it.
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) {}
+  const open = Array.isArray(saved?.open) ? saved.open.filter((id) => metaById[id]) : [];
+  if (open.length) {
+    tabsContainer?.replaceChildren();
+    open.forEach(openFile);
+    activate(open.includes(saved.active) ? saved.active : open[0]);
+  } else if (metaList[0]) {
+    openFile(metaList[0].id);
   }
+
+  function openFromHash() {
+    const id = location.hash.replace('#file-', '');
+    if (!metaById[id]) return;
+    openFile(id);
+    // Drop the hash, or every refresh would jump back to this file.
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 </script>

@@ -3,6 +3,7 @@
 @import '@fontsource/ibm-plex-mono/latin-500.css' layer(base);
 @import '@fontsource/ibm-plex-mono/latin-600.css' layer(base);
 @import '@fontsource/ibm-plex-mono/latin-700.css' layer(base);
+@import '@fontsource/ibm-plex-mono/latin-400-italic.css' layer(base);
 
 @theme {
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -29,7 +30,7 @@
   --syntax-key: #c586c0;
   --syntax-content: #d4d4d4;
   --accent: #4e94ce;
-  --side-w: 340px;
+  --side-w: 360px; /* rail included */
   --rail-w: 48px;
   --gutter: 3rem;
 
@@ -47,13 +48,13 @@
   --text-strong: #16160f;
   --muted: #6b6b64;
   --deco: #d8d8d2;
-  --syntax-tag: #1f6feb;
+  --syntax-tag: #195fce;
   --syntax-attr: #6f42c1;
-  --syntax-comment: #6a9955;
+  --syntax-comment: #47723a;
   --syntax-string: #a31515;
   --syntax-key: #af00db;
   --syntax-content: #24292e;
-  --accent: #1f6feb;
+  --accent: #195fce;
 
   color-scheme: light;
 }
@@ -134,12 +135,6 @@ a {
 .editor[data-sidebar='collapsed'] {
   grid-template-columns: var(--rail-w) 1fr;
 }
-.editor[data-sidebar='collapsed'] .side-full {
-  display: none;
-}
-.editor[data-sidebar='collapsed'] .side-rail {
-  display: flex;
-}
 .side-full {
   display: flex;
   flex-direction: column;
@@ -156,6 +151,52 @@ a {
   padding: 10px 0;
   height: 100%;
 }
+/* Desktop: the rail always stays. The panel next to it keeps its width while
+   .editor__main slides over it (see slideEditor in EditorShell.astro). */
+@media (min-width: 861px) {
+  .editor__sidebar {
+    position: relative;
+  }
+  .editor__main {
+    position: relative;
+    z-index: 1;
+    background: var(--bg-main);
+    /* Its moving left edge, on top of the sidebar's own border at rest */
+    box-shadow: -1px 0 0 var(--border);
+  }
+  .side-full {
+    position: absolute;
+    top: 0;
+    left: var(--rail-w);
+    bottom: 0;
+    width: calc(var(--side-w) - var(--rail-w) - 1px);
+  }
+  .editor[data-sidebar='collapsed'] .side-full {
+    visibility: hidden;
+    transition: visibility 0s 200ms;
+  }
+  .side-rail {
+    display: flex;
+    width: var(--rail-w);
+    border-right: 1px solid var(--border);
+  }
+  .editor[data-sidebar='collapsed'] .editor__sidebar {
+    border-right: none;
+  }
+  .side-rail__chev {
+    transform: rotate(180deg);
+    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .editor[data-sidebar='collapsed'] .side-rail__chev {
+    transform: none;
+  }
+  /* Fills the strip right of the tab bar while the editor slides back from the rail. */
+  .tabbar {
+    box-shadow:
+      var(--side-w) -1px 0 var(--bg-bar),
+      var(--side-w) 0 0 var(--border);
+  }
+}
 .side-rail__btn {
   width: 34px;
   height: 34px;
@@ -171,6 +212,9 @@ a {
 .side-rail__btn:hover {
   color: var(--text-strong);
   background: color-mix(in srgb, var(--text-strong) 8%, transparent);
+}
+.side-rail__btn--end {
+  margin-top: auto;
 }
 .side-rail__btn[aria-current='true'] {
   color: var(--accent);
@@ -192,6 +236,25 @@ a {
   border-bottom: 1px solid var(--border);
   background: var(--bg-bar);
 }
+.side-tabs {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+/* One underline that slides. Both labels are 7 monospace letters, so both tabs are equally wide. */
+.side-tabs::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(50% - 2px);
+  height: 2px;
+  background: var(--accent);
+  transition: transform 180ms cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+.side-tabs:has(.side-tab:last-child[aria-selected='true'])::after {
+  transform: translateX(calc(100% + 4px));
+}
 .side-tab {
   padding: 10px 12px;
   font-size: 13px;
@@ -199,12 +262,10 @@ a {
   cursor: pointer;
   background: transparent;
   border: none;
-  border-bottom: 2px solid transparent;
   font-family: inherit;
 }
 .side-tab[aria-selected='true'] {
   color: var(--text-strong);
-  border-bottom-color: var(--accent);
 }
 .side-close {
   margin-left: auto;
@@ -218,6 +279,16 @@ a {
 }
 .side-close:hover {
   color: var(--text-strong);
+}
+.icon-btn,
+.side-rail__btn,
+.side-close {
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.icon-btn:active,
+.side-rail__btn:active,
+.side-close:active {
+  transform: scale(0.97);
 }
 .side-body {
   flex: 1 1 auto;
@@ -312,9 +383,10 @@ a {
   border-bottom: 1px solid var(--border);
 }
 .tree {
-  flex: 1 1 auto;
-  min-height: 0;
-  max-height: 34vh;
+  /* As tall as every row shown (--rows, plus zara/ and the padding), so collapsing a
+     folder leaves space below it instead of moving the whole explorer down. */
+  --row: 28.8px;
+  height: min(34vh, var(--rows) * var(--row) + 50.8px);
   overflow-y: auto;
   padding: 8px 6px 16px;
   font-size: 13px;
@@ -329,7 +401,8 @@ a {
   align-items: center;
   gap: 7px;
   width: 100%;
-  padding: 4px 8px;
+  height: var(--row);
+  padding: 0 8px;
   border-radius: 5px;
   color: var(--text);
   background: transparent;
@@ -344,7 +417,7 @@ a {
   background: color-mix(in srgb, var(--text-strong) 7%, transparent);
   color: var(--text-strong);
 }
-.tree-item.is-active {
+.tree-item[aria-current='true'] {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--text-strong);
 }
@@ -356,13 +429,28 @@ a {
   background: color-mix(in srgb, var(--tree-accent, var(--muted)) 85%, transparent);
 }
 .tree-folder__items {
+  display: grid;
+  grid-template-rows: 1fr;
   padding-left: 14px;
+  transition: grid-template-rows 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.tree-folder__items > div {
+  min-height: 0;
+  overflow: hidden;
 }
 .tree-folder[data-collapsed='true'] .tree-folder__items {
-  display: none;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0s 150ms;
+}
+/* The folder clips its items, so their focus ring sits inside. */
+.tree-item:focus-visible {
+  outline-offset: -2px;
 }
 .tree-folder__chev {
-  transition: transform 0.15s;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
   flex-shrink: 0;
 }
 .tree-folder[data-collapsed='true'] .tree-folder__chev {
@@ -409,6 +497,22 @@ a {
   border: none;
   border-right: 1px solid var(--border);
   font-family: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Dragging: the picked tab follows the pointer, the others make room. */
+.is-sorting .tab {
+  cursor: grabbing;
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.is-sorting .tab.is-dragged {
+  position: relative;
+  z-index: 1;
+  color: var(--text-strong);
+  background: var(--bg-active);
+  box-shadow: -1px 0 0 var(--border), 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: none;
 }
 .tab::before {
   content: '';
@@ -438,10 +542,12 @@ a {
   line-height: 1;
   color: var(--muted);
   opacity: 0;
+  pointer-events: none;
 }
 .tab:hover .tab__close,
 .tab[aria-selected='true'] .tab__close {
   opacity: 1;
+  pointer-events: auto;
 }
 .tab__close:hover {
   background: color-mix(in srgb, var(--text-strong) 15%, transparent);
@@ -455,20 +561,12 @@ a {
   display: inline-flex;
   align-items: center;
 }
-.tabbar__actions {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 0 8px;
-  border-left: 1px solid var(--border);
-}
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   color: var(--muted);
   background: transparent;
   border: none;
@@ -752,7 +850,78 @@ a {
 }
 
 /* ============================================================
-   Responsive — collapse the IDE to a stacked reader on small screens
+   Music control
+   ============================================================ */
+/* Desktop: lined up with the rail's buttons, one above the theme toggle. */
+.music {
+  position: fixed;
+  left: 0;
+  bottom: 48px;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  width: calc(var(--rail-w) - 1px);
+}
+.music__btn svg {
+  width: 20px;
+  height: 20px;
+}
+.music__btn[aria-pressed='true'] {
+  color: var(--accent);
+}
+/* The padding bridges the gap to the button, so the pointer never leaves .music. */
+.music__vol {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms ease,
+    visibility 0s 150ms;
+}
+.music__panel {
+  display: flex;
+  width: 10rem;
+  padding: 0 12px;
+  background: var(--bg-bar);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.music__panel input {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.music:has(:focus-visible) .music__vol {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+@media (hover: hover) {
+  .music:hover .music__vol {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+/* Touch has no hover: the panel stays while the button or slider has focus. */
+@media (hover: none) {
+  .music:focus-within .music__vol {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+/* ============================================================
+   Responsive: collapse the IDE to a stacked reader on small screens
    ============================================================ */
 .mobilebar {
   display: none;
@@ -772,28 +941,83 @@ a {
     overflow: visible;
   }
   .editor__sidebar {
-    display: none;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-  .editor[data-sidebar='open'] .editor__sidebar {
-    display: flex;
     position: fixed;
     top: 0;
     left: 0;
-    bottom: 0;
     height: 100dvh;
     width: min(85vw, 320px);
     z-index: 50;
-    border-right: 1px solid var(--border);
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 200ms cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s 200ms;
+  }
+  .editor[data-sidebar='open'] .editor__sidebar {
+    visibility: visible;
+    transform: none;
+    transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
   }
-  .editor[data-sidebar='open'] .editor__scrim {
+  .editor__scrim {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 40;
     background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 200ms ease,
+      visibility 0s 200ms;
+  }
+  .editor[data-sidebar='open'] .editor__scrim {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 250ms ease;
+  }
+  /* No rail here, so the music button floats. */
+  .music {
+    left: auto;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    display: block;
+    width: auto;
+  }
+  .music .music__btn {
+    width: 50px;
+    height: 50px;
+    color: var(--text-strong);
+    background: var(--bg-bar);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .music__btn svg {
+    width: 24px;
+    height: 24px;
+  }
+  .music__vol {
+    left: auto;
+    right: 100%;
+    padding: 0 14px 0 0;
+  }
+  /* 44px touch targets */
+  .side-close {
+    width: 44px;
+    height: 44px;
+  }
+  .side-tab,
+  .tab {
+    min-height: 44px;
+  }
+  .tree {
+    --row: 44px;
+  }
+  .tab__close {
+    width: 44px;
+    height: 44px;
+    margin: 0 -14px 0 -10px;
   }
   .editor[data-sidebar='collapsed'] {
     grid-template-columns: 1fr;
@@ -812,11 +1036,7 @@ a {
     top: 0;
     z-index: 20;
   }
-  /* The mobilebar duplicates the sidebar/theme toggles — hide them in the tabbar on mobile. */
-  .tabbar__actions {
-    display: none;
-  }
-  /* The collapsed-rail is desktop-only — it'd overlap the mobile sidebar. */
+  /* The collapsed-rail is desktop-only: it would overlap the mobile sidebar. */
   .side-rail {
     display: none;
   }
@@ -829,15 +1049,11 @@ a {
   }
 }
 
-/* ---- Mobile refinements (≤ 600px): tighter tap targets, scrollable tabs ---- */
+/* ---- Mobile refinements (≤ 600px): tighter spacing, scrollable tabs ---- */
 @media (max-width: 600px) {
   .mobilebar {
     padding: 10px 12px;
     gap: 8px;
-  }
-  .mobilebar .icon-btn {
-    width: 40px;
-    height: 40px;
   }
   .tabbar {
     padding: 4px 4px;
@@ -855,8 +1071,7 @@ a {
     display: none;
   }
   .tab {
-    padding: 8px 12px;
-    font-size: 13px;
+    padding: 0 14px;
     flex: 0 0 auto;
   }
   .file {
@@ -886,13 +1101,35 @@ a {
   }
   .tree-item,
   .tree-folder__label {
-    padding: 10px 10px;
-    min-height: 40px;
+    padding: 0 10px;
   }
 }
 
+/* Fades stay, movement goes. */
 @media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto;
+  .tree-folder__chev,
+  .side-rail__chev,
+  .tree-folder[data-collapsed] .tree-folder__items,
+  .side-tabs::after,
+  .is-sorting .tab {
+    transition: none;
+  }
+  .icon-btn:active,
+  .side-rail__btn:active,
+  .side-close:active {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
+  .editor__sidebar {
+    transform: none;
+    opacity: 0;
+    transition:
+      opacity 150ms ease,
+      visibility 0s 150ms;
+  }
+  .editor[data-sidebar='open'] .editor__sidebar {
+    opacity: 1;
+    transition: opacity 150ms ease;
   }
 }

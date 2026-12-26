@@ -38,7 +38,7 @@ const files: FileMeta[] = [
   <EditorShell files={files}>
     <Sidebar files={files} slot="sidebar" />
     <Fragment slot="files">
-      <div class="file" data-file="readme"><ReadmeFile /></div>
+      <div class="file" data-file="readme" role="tabpanel" id="panel-readme" aria-labelledby="tab-readme" tabindex="0"><ReadmeFile /></div>
       {
         projects.map((p) => (
           <template data-file-tpl={p.slug}>
