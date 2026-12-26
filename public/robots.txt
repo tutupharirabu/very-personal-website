@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://irfanzharauri.com/sitemap-index.xml
+Sitemap: https://zara.is-a.dev/sitemap-index.xml
