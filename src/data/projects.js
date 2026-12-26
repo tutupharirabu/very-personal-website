@@ -29,6 +29,9 @@ import mk_mLeads from '@/assets/ProjectDetail/07/Mobile/CmsLeads.webp';
 
 // Shown in this order in the explorer.
 export const projects = [
+  // Listed before they are written: an empty project opens NotFoundFile.
+  { slug: 'eiger', empty: true },
+  { slug: 'trackit', empty: true },
   {
     slug: 'matchako-landing-page',
     title: 'MatchaKo Indonesia',

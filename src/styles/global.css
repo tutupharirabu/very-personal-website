@@ -657,7 +657,7 @@ a {
   padding: 0 1.25rem;
 }
 /* An image has no text baseline, so its number would drop to the bottom edge. */
-.line:has(img) {
+.line:has(img, iso-404) {
   align-items: start;
 }
 .line::before {
@@ -752,6 +752,66 @@ a {
 }
 .code-link:hover {
   text-decoration: underline;
+}
+
+/* A link that opens a file, so it is a <button>. */
+.code-link--file {
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* The 404 scene (iso-404.js). --k keeps strokes in proportion to the drawing. */
+iso-404 {
+  display: block;
+  max-width: 26rem;
+}
+iso-404 svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+iso-404 path {
+  stroke: var(--text);
+  stroke-width: calc(2px * var(--k, 1));
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.iso-top {
+  fill: var(--bg-active);
+}
+.iso-front {
+  fill: var(--bg-side);
+}
+.iso-side {
+  fill: var(--border);
+}
+iso-404 .iso-shadow {
+  fill: rgba(0, 0, 0, 0.35);
+  stroke: none;
+}
+iso-404 .iso-glyph {
+  fill: none;
+  stroke: var(--text-strong);
+  stroke-width: calc(5px * var(--k, 1));
+}
+.iso-accent .iso-top {
+  fill: var(--accent);
+}
+.iso-accent .iso-front {
+  fill: color-mix(in srgb, var(--accent) 78%, black);
+}
+.iso-accent .iso-side {
+  fill: color-mix(in srgb, var(--accent) 58%, black);
+}
+.iso-accent .iso-under {
+  fill: color-mix(in srgb, var(--accent) 30%, black);
+}
+iso-404 .iso-accent .iso-glyph {
+  stroke: var(--bg-main);
 }
 
 /* Allowlist: one row per category, its tools side by side */
@@ -1262,6 +1322,11 @@ html:has(.viewer[open]) {
     padding: 0 14px 0 0;
   }
   /* 44px touch targets */
+  .code-link--file {
+    min-width: 44px;
+    min-height: 44px;
+    text-align: left;
+  }
   .side-close {
     width: 44px;
     height: 44px;
