@@ -7,7 +7,7 @@ description: Aturan kerja Very Personal Website - scope, kode, performa, git, ve
 ## Hard rules
 
 - Jangan mengarang hasil verifikasi. Laporkan hanya perintah dan uji yang benar-benar dijalankan.
-- Jangan commit, push, atau deploy tanpa diminta. Push ke `main` langsung mengubah situs live.
+- Jangan commit, push, merge, atau deploy tanpa diminta. Merge ke `main` langsung mengubah situs live.
 - Jangan meninggalkan placeholder, stub, mock, `TODO`, atau isi rekaan.
 - Jangan menghapus sesuatu yang terlihat (font, tema, dekorasi) demi angka performa tanpa bertanya.
 
@@ -54,7 +54,7 @@ Aturan keamanan tidak kalah oleh preferensi gaya. Kalau kode dan dokumen berbeda
 
 ## Git
 
-- Branch: `main`.
+- Kerjakan di branch, lalu buka PR ke `main`. Push langsung ke `main` ditolak.
 - Format commit: `<type>(<scope>): <ringkas>` dalam bahasa Inggris. Scope yang sudah dipakai: `meta`, `ui`, `assets`.
 - Satu commit untuk satu tema besar. Perubahan yang tidak berkaitan tidak digabung.
 - Rencana dan catatan kerja agent (`plans/`, laporan audit, screenshot uji, folder memori agent) tidak masuk repo.

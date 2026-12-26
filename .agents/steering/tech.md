@@ -52,7 +52,9 @@ Kosongkan `localStorage` sebelum menguji kunjungan pertama, karena sesi lama sel
 ## Deploy
 
 - Cloudflare Pages, project `very-personal-website`. Build `npm run build`, output `dist`.
-- Setiap push ke `main` otomatis tayang. Tidak ada staging, jadi build lokal harus sukses sebelum push. Hasilnya terlihat di check commit di GitHub.
+- `main` dilindungi ruleset `Protect main`: perubahan masuk lewat PR, check `Cloudflare Pages` harus lulus, dan force push serta penghapusan branch ditolak, juga untuk pemilik repo. Merge ke `main` otomatis tayang.
+  <!-- 2026-12-26: "ini protect main branch dong" -->
+- Setiap PR mendapat alamat pratinjau dari Cloudflare, tertulis di komentar PR. Cek di sana sebelum merge.
 - Produksi: https://zara.is-a.dev. Alamat bawaan Cloudflare: https://very-personal-website.pages.dev.
   <!-- 2026-12-26: "ini emang menggunakan domainnya adalah zara.is-a.dev kok" -->
-- `irfanzharauri.com` bukan alamat situs ini. Domain itu hanya dipakai untuk email dan tautan Medium.
+- `irfanzharauri.com` bukan alamat situs ini. Domain itu hanya dipakai untuk email.

@@ -26,4 +26,4 @@ Routing skill dan agent: `.agents/rules/README.md`.
 - Font tetap IBM Plex Mono, termasuk saat mengejar performa.
 - Tidak ada geser ke samping di 390px.
 - Tanda pisah "—" dan titik tengah (U+00B7) tidak dipakai di teks situs.
-- Push ke `main` langsung tayang. Commit dan push hanya saat diminta.
+- Merge ke `main` langsung tayang. Perubahan masuk lewat PR. Commit, push, dan merge hanya saat diminta.
