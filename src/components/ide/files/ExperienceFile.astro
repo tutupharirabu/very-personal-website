@@ -5,37 +5,41 @@ import { professional, ventures } from '@/data/experience.js';
 ---
 
 <div class="code">
-  <span class="inline-watermark" style="top: 15%">work</span>
-  <span class="inline-watermark" style="bottom: 5%; font-size: clamp(4.5rem, 10vw, 11rem);">business</span>
   <AsciiBand rows={3} seed={2} />
   <Line pad />
   <Line><h2 class="code-title">Experience</h2></Line>
-  <Line><span class="code-sub">// professional work + ventures, newest context last</span></Line>
+  <Line><p class="code-sub">// professional work + ventures, newest first</p></Line>
   <Line pad />
-  <Line><span class="code-divider">{`— professional ${'—'.repeat(48)}`}</span></Line>
+  <div class="split">
+    <div>
+      <span class="inline-watermark" aria-hidden="true">work</span>
+      <Line><h3 class="code-divider">// professional</h3></Line>
+      {
+        professional.map((item) => (
+          <Fragment>
+            <Line pad />
+            <Line><time class="code-muted">{item.period}</time></Line>
+            <Line><h4 class="code-h">{item.title}</h4></Line>
+            <Line><p class="code-p code-p--lead rich" style="margin-top:.25rem" set:html={item.description} /></Line>
+          </Fragment>
+        ))
+      }
+    </div>
+    <div class="split__side">
+      <span class="inline-watermark inline-watermark--long" aria-hidden="true">business</span>
+      <Line><h3 class="code-divider">// ventures</h3></Line>
+      {
+        ventures.map((item) => (
+          <Fragment>
+            <Line pad />
+            <Line><time class="code-muted">{item.period}</time></Line>
+            <Line><h4 class="code-h">{item.title}</h4></Line>
+            <Line><p class="code-p rich" style="margin-top:.25rem" set:html={item.description} /></Line>
+          </Fragment>
+        ))
+      }
+    </div>
+  </div>
   <Line pad />
-  {
-    professional.map((item) => (
-      <>
-        <Line><time class="code-muted">{item.period}</time></Line>
-        <Line><span class="code-h">{item.title}</span></Line>
-        <Line><p class="code-p rich" set:html={item.description} /></Line>
-        <Line pad />
-      </>
-    ))
-  }
-  <AsciiBand rows={2} seed={4} />
-  <Line><span class="code-divider">{`— ventures ${'—'.repeat(52)}`}</span></Line>
-  <Line pad />
-  {
-    ventures.map((item) => (
-      <>
-        <Line><time class="code-muted">{item.period}</time></Line>
-        <Line><span class="code-h">{item.title}</span></Line>
-        <Line><p class="code-p rich" set:html={item.description} /></Line>
-        <Line pad />
-      </>
-    ))
-  }
   <AsciiBand rows={3} seed={0} />
 </div>
