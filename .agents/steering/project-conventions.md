@@ -12,6 +12,7 @@ Portofolio yang memperkenalkan Zara sebagai coder kepada perekrut dan calon reka
 |---|---|---|
 | `readme.js` | `readme` | Foto, perkenalan, kabar 2026, tiga highlight |
 | `projects/*.js` | slug di `projects.js` | Satu file per proyek, urutannya mengikuti `projects.js`: Eiger, TrackIt, MatchaKo, lalu SpaceRent paling bawah. Eiger dan TrackIt masih kosong <!-- 2026-12-26: "urutannya paling bawah spacerent atasnya matchako, lalu hilangkan iot itu dan pos dong" --> |
+| `playground/*.js` | slug di `playground.js` | Proyek main-main yang bisa langsung dicoba: Tandurasa, lalu Stellar Express. Dipisah dari proyek kerja dan bisnis <!-- 2026-12-26: "jangan taruh di project untuk tandurasa dan stella-express enaknya seperti folder sendiri gitu", lalu "boleh deh playground" --> |
 | `experience.js` | `experience` | Pekerjaan, lalu usaha |
 | `stack.js` | `stack` | Alat per kategori |
 | `certs.js` | `certifications` | Sertifikat |
@@ -51,8 +52,9 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 
 | Nilai | Tempat |
 |---|---|
-| Slug proyek | `slug` di `projects.js`, kunci `projectMeta` di `index.astro`. Kunci yang hilang membuat build gagal |
+| Slug proyek | `slug` di `projects.js` atau `playground.js`, kunci `projectMeta` di `index.astro`. Kunci yang hilang membuat build gagal |
 | Id file selain proyek | daftar `files` dan `data-file-tpl` di `index.astro`; `readme` juga di `closeTab()` `EditorShell.astro` dan `Sidebar.astro`; atribut panelnya ditulis tangan di `index.astro` |
+| Nama folder explorer | `group` di `files` `index.astro`, `folders` di `Sidebar.astro` |
 | Batas layar 860px | `@media` di `global.css`, `mobile` di `EditorShell.astro`, `sizes` di `BrowserFrame.astro`, `ProjectFile.astro`, dan `CertificationsFile.astro` |
 | Judul quick facts | `heading` di `facts` `bio.js`, `factKeys` di `Sidebar.astro`. Judul yang tidak cocok hilang tanpa pesan |
 | Label kontak | `label` di `social.js`, `keyFor` di `Sidebar.astro` |
