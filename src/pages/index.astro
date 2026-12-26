@@ -4,6 +4,7 @@ import EditorShell from '@/components/ide/EditorShell.astro';
 import type { FileMeta } from '@/components/ide/EditorShell.astro';
 import Sidebar from '@/components/ide/Sidebar.astro';
 import ProjectFile from '@/components/ide/files/ProjectFile.astro';
+import NotFoundFile from '@/components/ide/files/NotFoundFile.astro';
 import ReadmeFile from '@/components/ide/files/ReadmeFile.astro';
 import ExperienceFile from '@/components/ide/files/ExperienceFile.astro';
 import StackFile from '@/components/ide/files/StackFile.astro';
@@ -12,11 +13,10 @@ import MusicToggle from '@/components/MusicToggle.astro';
 import { projects } from '@/data/projects.js';
 
 const projectMeta: Record<string, { filename: string; accent: string; watermark: string }> = {
+  eiger: { filename: 'eiger.js', accent: '#ce9178', watermark: '404' },
+  trackit: { filename: 'trackit.js', accent: '#c586c0', watermark: '404' },
   'matchako-landing-page': { filename: 'matchako.js', accent: '#6bcb77', watermark: 'Astro' },
-  'spacerent-btp-v2': { filename: 'spacerent-v2.js', accent: '#4e94ce', watermark: 'Inertia' },
-  'iot-analytics-platform': { filename: 'iot-platform.js', accent: '#c586c0', watermark: 'MQTT' },
-  'pos-website': { filename: 'pos.js', accent: '#ce9178', watermark: 'Laravel' },
-  'spacerent-btp-v1': { filename: 'spacerent-v1.js', accent: '#dcdcaa', watermark: 'Laravel' },
+  'spacerent-btp': { filename: 'spacerent.js', accent: '#4e94ce', watermark: 'Nuxt' },
 };
 
 const files: FileMeta[] = [
@@ -32,17 +32,18 @@ const files: FileMeta[] = [
   { id: 'stack', filename: 'stack.js', accent: '#34d399', watermark: 'stack' },
   { id: 'certifications', filename: 'certs.js', accent: '#fbbf24', watermark: 'certs' },
 ];
+const written = projects.filter((p) => !p.empty).map((p) => ({ id: p.slug, filename: projectMeta[p.slug].filename }));
 ---
 
 <BaseLayout>
   <EditorShell files={files}>
     <Sidebar files={files} slot="sidebar" />
     <Fragment slot="files">
-      <div class="file" data-file="readme"><ReadmeFile /></div>
+      <div class="file" data-file="readme" role="tabpanel" id="panel-readme" aria-labelledby="tab-readme" tabindex="0"><ReadmeFile /></div>
       {
         projects.map((p) => (
           <template data-file-tpl={p.slug}>
-            <ProjectFile project={p} />
+            {p.empty ? <NotFoundFile filename={projectMeta[p.slug].filename} others={written} /> : <ProjectFile project={p} />}
           </template>
         ))
       }
@@ -53,3 +54,8 @@ const files: FileMeta[] = [
   </EditorShell>
   <MusicToggle />
 </BaseLayout>
+
+<script>
+  // Not in NotFoundFile: a script inside a <template> does not run.
+  import '@/scripts/iso-404.js';
+</script>

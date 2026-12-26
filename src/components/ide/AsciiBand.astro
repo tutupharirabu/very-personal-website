@@ -16,7 +16,8 @@ const patterns = [
   '/**/----/------------/++++/----------/=======/----/-------/',
 ];
 
-const lines = Array.from({ length: rows }, (_, i) => patterns[(seed + i) % patterns.length].repeat(3));
+// 8 repeats fill a 3840px screen with the sidebar collapsed; the overflow is clipped.
+const lines = Array.from({ length: rows }, (_, i) => patterns[(seed + i) % patterns.length].repeat(8));
 ---
 
 {

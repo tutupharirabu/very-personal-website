@@ -20,12 +20,11 @@ const paras = heroParagraphs.map(strip);
 const factKeys = ['Location', 'Experience', 'Superpower', 'Reading', 'Favorite Matcha', 'Currently Building'];
 const factList = facts
   .filter((f) => factKeys.includes(f.heading))
-  .map((f) => ({ heading: f.heading, value: f.lines.join(' · ') }));
+  .map((f) => ({ heading: f.heading, value: f.lines.join(', ') }));
 
 const keyFor: Record<string, string> = {
   Email: 'email',
   Github: 'github',
-  Medium: 'medium',
   Twitter: 'twitter',
   LinkedIn: 'linkedin',
 };
@@ -36,10 +35,10 @@ const contact = social.map((s) => ({
 }));
 ---
 
-<!-- Collapsed rail: keeps Profile/Contact reachable on the left -->
-<div class="side-rail" aria-label="Collapsed sidebar">
-  <button class="side-rail__btn" data-sidebar-toggle aria-label="Expand sidebar" title="Expand sidebar">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<!-- Rail: always visible on desktop, whether the panel next to it is open or not -->
+<div class="side-rail">
+  <button class="side-rail__btn" data-sidebar-toggle aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg class="side-rail__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
       <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
   </button>
@@ -55,21 +54,30 @@ const contact = social.map((s) => ({
       <path d="M4 7l8 6 8-6" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
   </button>
+  <!-- MusicToggle sits right above this one, see .music in global.css -->
+  <button class="side-rail__btn side-rail__btn--end" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"></path>
+    </svg>
+  </button>
 </div>
 
 <!-- Full sidebar -->
 <div class="side-full">
   <span class="side-watermark" id="side-watermark" aria-hidden="true">profile</span>
 
-  <div class="side-head" role="tablist" aria-label="Profile panels">
-    <button class="side-tab" role="tab" data-side-tab="profile" aria-selected="true">Profile</button>
-    <button class="side-tab" role="tab" data-side-tab="contact" aria-selected="false">Contact</button>
+  <div class="side-head">
+    <div class="side-tabs" role="tablist" aria-label="Profile panels">
+      <button class="side-tab" role="tab" id="side-tab-profile" data-side-tab="profile" aria-controls="side-panel-profile" aria-selected="true">Profile</button>
+      <button class="side-tab" role="tab" id="side-tab-contact" data-side-tab="contact" aria-controls="side-panel-contact" aria-selected="false" tabindex="-1">Contact</button>
+    </div>
     <button class="side-close" data-sidebar-toggle aria-label="Collapse sidebar" title="Collapse sidebar">&times;</button>
   </div>
 
   <div class="side-body">
-    <!-- Profile — full bio (moved from readme) + quick facts -->
-    <div class="side-panel" data-side-panel="profile">
+    <!-- Profile: full bio (moved from readme) + quick facts -->
+    <div class="side-panel" role="tabpanel" id="side-panel-profile" aria-labelledby="side-tab-profile" data-side-panel="profile">
       <div class="src">
         <div><span class="comment">&lt;!-- start .scope-profile --&gt;</span></div>
         <div><span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="string">"scope-profile"</span><span class="tag">&gt;</span></div>
@@ -93,7 +101,7 @@ const contact = social.map((s) => ({
     </div>
 
     <!-- Contact -->
-    <div class="side-panel" data-side-panel="contact" hidden>
+    <div class="side-panel" role="tabpanel" id="side-panel-contact" aria-labelledby="side-tab-contact" data-side-panel="contact" hidden>
       <div class="src">
         <div><span class="comment">// contact.js</span></div>
         <div><span class="key">const</span> <span class="txt">contact</span> = {'{'}</div>
@@ -110,135 +118,129 @@ const contact = social.map((s) => ({
 
   <!-- File explorer: click a file to open it as a tab -->
   <div class="side-explorer">
-    <div class="side-explorer__head">Explorer</div>
-    <div class="tree" role="tree">
+    <div class="side-explorer__head" id="explorer-title">Explorer</div>
+    <nav class="tree" aria-labelledby="explorer-title" style={`--rows:${files.length + 1}`}>
       <div class="tree__root">zara/</div>
       {
         readmeFile && (
-          <button class="tree-item" data-file-open={readmeFile.id} role="treeitem">
+          <button class="tree-item" data-file-open={readmeFile.id}>
             <span class="tree-item__dot" style={`--tree-accent:${readmeFile.accent}`} />
             <span class="tree-item__name">{readmeFile.filename}</span>
           </button>
         )
       }
       <div class="tree-folder" data-collapsed="false">
-        <button class="tree-folder__label" aria-label="Toggle projects folder">
-          <svg class="tree-folder__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button class="tree-folder__label" aria-expanded="true">
+          <svg class="tree-folder__chev" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
           <span>projects/</span>
         </button>
         <div class="tree-folder__items">
-          {
-            projectsFiles.map((f) => (
-              <button class="tree-item" data-file-open={f.id} role="treeitem">
-                <span class="tree-item__dot" style={`--tree-accent:${f.accent}`} />
-                <span class="tree-item__name">{f.filename}</span>
-              </button>
-            ))
-          }
+          <div>
+            {
+              projectsFiles.map((f) => (
+                <button class="tree-item" data-file-open={f.id}>
+                  <span class="tree-item__dot" style={`--tree-accent:${f.accent}`} />
+                  <span class="tree-item__name">{f.filename}</span>
+                </button>
+              ))
+            }
+          </div>
         </div>
       </div>
       {
         otherFiles.map((f) => (
-          <button class="tree-item" data-file-open={f.id} role="treeitem">
+          <button class="tree-item" data-file-open={f.id}>
             <span class="tree-item__dot" style={`--tree-accent:${f.accent}`} />
             <span class="tree-item__name">{f.filename}</span>
           </button>
         ))
       }
-    </div>
+    </nav>
   </div>
 </div>
 
 <script>
-  const editor = document.querySelector<HTMLElement>('[data-editor]');
+  import { tablistKeys } from '@/scripts/tabs.js';
+
   const sideTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-side-tab]'));
   const sidePanels = Array.from(document.querySelectorAll<HTMLElement>('[data-side-panel]'));
   const railBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-rail-expand]'));
   const watermark = document.getElementById('side-watermark');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Reveal character-by-character (typewriter) without layout shift.
-  function revealTypewriter(container: HTMLElement) {
-    const runId = Date.now().toString() + Math.random().toString();
-    container.dataset.typeRun = runId;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    if (!container.dataset.orig) container.dataset.orig = container.innerHTML;
-    container.innerHTML = container.dataset.orig;
-    
-    if (reduceMotion) return;
+  const typed = new Set<string>();
+  let finishTyping = () => {};
 
-    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
-    const textNodes: Text[] = [];
-    let node: Node | null;
-    while ((node = walker.nextNode())) textNodes.push(node as Text);
+  // Reveal character-by-character (typewriter) without layout shift, once per panel.
+  function typeOnce(id: string, container: HTMLElement) {
+    if (typed.has(id)) return;
+    typed.add(id);
+    if (reduceMotion.matches) return;
+
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    const originals: Text[] = [];
+    while (walker.nextNode()) {
+      const text = walker.currentNode as Text;
+      if (text.data.trim()) originals.push(text);
+    }
 
     const chars: HTMLElement[] = [];
-    for (const tn of textNodes) {
-      const text = tn.nodeValue || '';
-      if (!text.trim()) continue;
-      const frag = document.createDocumentFragment();
-      for (const char of text) {
-        if (char === ' ' || char === '\n') {
-          frag.appendChild(document.createTextNode(char));
-        } else {
-          const span = document.createElement('span');
-          span.textContent = char;
-          span.style.visibility = 'hidden';
-          frag.appendChild(span);
-          chars.push(span);
+    const wrappers = originals.map((text) => {
+      const wrapper = document.createElement('span');
+      for (const char of text.data) {
+        if (!char.trim()) {
+          wrapper.append(char);
+          continue;
         }
+        const span = document.createElement('span');
+        span.textContent = char;
+        span.style.visibility = 'hidden';
+        wrapper.append(span);
+        chars.push(span);
       }
-      tn.parentNode?.replaceChild(frag, tn);
-    }
+      text.replaceWith(wrapper);
+      return wrapper;
+    });
 
     const duration = 1200; // ms
-    let startTime: number | null = null;
-    let i = 0;
+    const start = performance.now();
+    let shown = 0;
+    let frame = requestAnimationFrame(function type(now) {
+      const target = Math.floor(Math.min((now - start) / duration, 1) * chars.length);
+      while (shown < target) chars[shown++].style.visibility = 'visible';
+      if (shown < chars.length) frame = requestAnimationFrame(type);
+      else finishTyping();
+    });
 
-    function typeFrame(now: number) {
-      if (container.dataset.typeRun !== runId) return; // Cancelled by new run
-      if (!startTime) startTime = now;
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const targetIdx = Math.floor(progress * chars.length);
-      
-      while (i < targetIdx) {
-        chars[i].style.visibility = 'visible';
-        i++;
-      }
-      
-      if (progress < 1) {
-        requestAnimationFrame(typeFrame);
-      }
-    }
-    requestAnimationFrame(typeFrame);
+    // Put the original text back, so screen readers don't meet one element per letter.
+    finishTyping = () => {
+      cancelAnimationFrame(frame);
+      wrappers.forEach((wrapper, n) => wrapper.replaceWith(originals[n]));
+      finishTyping = () => {};
+    };
   }
 
   function selectPanel(id: string | undefined) {
-    if (!id) return;
-    sideTabs.forEach((x) => x.setAttribute('aria-selected', String(x.dataset.sideTab === id)));
-    sidePanels.forEach((p) => {
-      const isSelected = p.dataset.sidePanel === id;
-      p.hidden = !isSelected;
-      if (isSelected) {
-        const src = p.querySelector<HTMLElement>('.src');
-        if (src) revealTypewriter(src);
-      } else {
-        const src = p.querySelector<HTMLElement>('.src');
-        if (src) src.dataset.typeRun = ''; // Cancel typing
-      }
+    const panel = sidePanels.find((p) => p.dataset.sidePanel === id);
+    if (!id || !panel?.hidden) return;
+    finishTyping();
+    sideTabs.forEach((t) => {
+      const selected = t.dataset.sideTab === id;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
     });
+    sidePanels.forEach((p) => (p.hidden = p !== panel));
     if (watermark) watermark.textContent = id;
     railBtns.forEach((b) => b.setAttribute('aria-current', String(b.dataset.railExpand === id)));
+    typeOnce(id, panel);
   }
 
   sideTabs.forEach((t) => t.addEventListener('click', () => selectPanel(t.dataset.sideTab)));
+  // EditorShell expands the sidebar for these buttons.
+  railBtns.forEach((b) => b.addEventListener('click', () => selectPanel(b.dataset.railExpand)));
 
-  railBtns.forEach((b) =>
-    b.addEventListener('click', () => {
-      editor?.setAttribute('data-sidebar', '');
-      selectPanel(b.dataset.railExpand);
-    }),
-  );
+  const sideTablist = document.querySelector('.side-tabs');
+  if (sideTablist) tablistKeys(sideTablist, (tab: HTMLElement) => selectPanel(tab.dataset.sideTab));
 </script>

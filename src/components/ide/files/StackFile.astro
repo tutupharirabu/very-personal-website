@@ -8,18 +8,22 @@ import { stack } from '@/data/stack.js';
   <AsciiBand rows={3} seed={4} />
   <Line pad />
   <Line><h2 class="code-title">toolchain.allow</h2></Line>
-  <Line><span class="code-sub">// the tools I reach for — grouped and battle-tested</span></Line>
-  <Line pad />
+  <Line><p class="code-sub">// the tools I reach for, grouped and battle-tested</p></Line>
   {
     stack.map((group) => (
-      <>
-        <Line><span class="code-comment"># {group.category}</span></Line>
-        {group.tools.map((tool) => (
-          <Line><span style="color:var(--syntax-comment)">&check;</span> <span class="code-p">{tool}</span></Line>
-        ))}
+      <Fragment>
         <Line pad />
-      </>
+        <Line>
+          <div class="allow">
+            <h3 class="code-comment"># {group.category}</h3>
+            <ul class="allow__tools">
+              {group.tools.map((tool) => <li>{tool}</li>)}
+            </ul>
+          </div>
+        </Line>
+      </Fragment>
     ))
   }
+  <Line pad />
   <AsciiBand rows={3} seed={1} />
 </div>

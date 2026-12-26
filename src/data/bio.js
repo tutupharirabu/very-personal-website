@@ -4,15 +4,16 @@ export const identity = {
   tagline: 'A Full-Stack Alchemist.',
 };
 
-// "2026 Update" badge shown over the hero intro card.
-export const badge = {
-  label: '2026 Update',
-  html: `<strong>Degree unlocked</strong>, officially and enthusiastically in 2026.<br /><br /><strong>Left the management side of things</strong> to follow what actually excites me. Currently going deeper into <strong>cybersecurity</strong>, following curiosity and gut feeling, one rabbit hole at a time. Also doing some <strong>very serious R&amp;D</strong> with <strong>"My Sassy Boss 😇"</strong> on what the next chapter looks like, either <strong>business or life</strong>, probably both.<br /><br /><strong>Currently: figuring it out.</strong> But make it deliberate.`,
-};
+// "2026 update" section of readme.js.
+export const updateParagraphs = [
+  '<strong>Degree unlocked</strong>, officially and enthusiastically in 2026.',
+  '<strong>Left the management side of things</strong> to follow what actually excites me. Currently going deeper into <strong>cybersecurity</strong>, following curiosity and gut feeling, one rabbit hole at a time. Also doing some <strong>very serious R&amp;D</strong> with <strong>“My Sunshine Honey ☀️🍯”</strong> on what the next chapter looks like, either <strong>business or life</strong>, probably both.',
+  '<strong>Currently: figuring it out.</strong> But make it deliberate.',
+];
 
 // Intro paragraphs (contain inline <strong> emphasis).
 export const heroParagraphs = [
-  `I'm diving deep into <strong>cybersecurity</strong> and <strong>DevSecOps</strong> — learning how systems think, how they break, and how to keep them safe. Currently looking for my next opportunity where I can put that mindset to work.`,
+  `I'm diving deep into <strong>cybersecurity</strong> and <strong>DevSecOps</strong>: learning how systems think, how they break, and how to keep them safe. Currently looking for my next opportunity where I can put that mindset to work.`,
   `Outside of tech, I run <strong>Arunika Gaming Shop</strong>, a digital game account store I've been building since 2021, and still have <strong>Matchako.dalamkampus</strong> close to heart, a matcha thing I helped build from the ground up. Different worlds, same mindset. <strong>Curiosity</strong>, <strong>systems thinking</strong>, and a bias for getting things done.`,
 ];
 
@@ -24,7 +25,7 @@ export const facts = [
     heading: 'Superpower',
     lines: ['Tracing where systems break and building solutions that fit the people using them'],
   },
-  { heading: 'Reading', lines: ['Start With Why', 'by Simon Sinek'] },
+  { heading: 'Reading', lines: ['Start With Why by Simon Sinek'] },
   {
     heading: 'Learning',
     indent: true,
@@ -35,7 +36,7 @@ export const facts = [
       '• Multi-agent AI orchestration, building role-specific agents (marketing, HRD, ops) with fine-tuned prompts per position',
     ],
   },
-  { heading: 'Favorite Matcha', lines: ['Signature Matcha Latte 🍵', 'with extra creamy foam'] },
+  { heading: 'Favorite Matcha', lines: ['Signature Matcha Latte 🍵 with extra creamy foam'] },
   {
     heading: 'Currently Building',
     lines: ['Arunika Gaming Shop', 'matchako.dalamkampus', 'MatchaKo Indonesia internal tools'],

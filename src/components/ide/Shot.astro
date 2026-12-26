@@ -1,0 +1,24 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// A cropped screenshot that opens the whole image in Viewer.astro.
+interface Props {
+  src: ImageMetadata;
+  /** Leave empty when the caption already describes the image. */
+  alt?: string;
+  caption: string;
+  widths: number[];
+  sizes: string;
+  /** Widest version published; the original file never is. */
+  full?: number;
+}
+const { src, alt = '', caption, widths, sizes, full = 1600 } = Astro.props;
+const width = Math.min(full, src.width);
+const large = await getImage({ src, width });
+---
+
+<a class="shot" href={large.src} data-viewer aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
+  <Image src={src} alt={alt} width={width} widths={[...widths.filter((w) => w < width), width]} sizes={sizes} loading="lazy" />
+  <span class="shot__caption">{caption}</span>
+</a>

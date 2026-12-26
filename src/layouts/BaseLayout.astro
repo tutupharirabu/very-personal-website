@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title = '//--- Zara Website // Full-Stack Alchemist',
-  description = 'Portfolio of Irfan Zharauri (Zara) — Full-Stack Alchemist, System Analyst, and DevSecOps explorer based in Bandung, Indonesia. Browsed like a code editor.',
+  description = 'Portfolio of Irfan Zharauri (Zara), Full-Stack Alchemist and DevSecOps explorer based in Bandung, Indonesia. Browsed like a code editor.',
 } = Astro.props;
 ---
 
@@ -22,11 +22,11 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href="https://irfanzharauri.com" />
+    <link rel="canonical" href={Astro.site} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/logo.png" />
+    <meta property="og:image" content={new URL('/logo.png', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#121212" />
     <link rel="preload" href={fontWoff2} as="font" type="font/woff2" crossorigin />

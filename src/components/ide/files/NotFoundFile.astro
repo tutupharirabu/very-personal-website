@@ -1,0 +1,38 @@
+---
+import Line from '@/components/ide/Line.astro';
+import AsciiBand from '@/components/ide/AsciiBand.astro';
+
+// A project that is listed but not written yet. The scene runs in src/scripts/iso-404.js.
+interface Props {
+  filename: string;
+  /** Files to open instead. */
+  others: { id: string; filename: string }[];
+}
+const { filename, others } = Astro.props;
+---
+
+<div class="code">
+  <AsciiBand rows={3} seed={1} />
+  <Line pad />
+  <div class="split split--even">
+    <div>
+      <Line><h2 class="code-title">Not found</h2></Line>
+      <Line><p class="code-sub">// 404: {filename} is still empty</p></Line>
+      <Line pad />
+      <Line><p class="code-p code-p--lead">I haven't written this one up yet. When it's ready, it will open right here.</p></Line>
+      <Line pad />
+      <Line><h3 class="code-divider">// Open instead</h3></Line>
+      <Line pad />
+      {others.map((f) => <Line><button class="code-link code-link--file" type="button" data-file-open={f.id}>{f.filename}</button></Line>)}
+    </div>
+    <div class="split__side">
+      <Line>
+        <iso-404>
+          <svg viewBox="-14 -176 300 292" role="img" aria-label="Three keycaps spelling 404. The 0 pops off its switch, flips, and lands back in its slot."></svg>
+        </iso-404>
+      </Line>
+    </div>
+  </div>
+  <Line pad />
+  <AsciiBand rows={3} seed={5} />
+</div>
