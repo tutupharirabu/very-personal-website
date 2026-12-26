@@ -170,13 +170,10 @@ const contact = social.map((s) => ({
   const watermark = document.getElementById('side-watermark');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const typed = new Set<string>();
   let finishTyping = () => {};
 
-  // Reveal character-by-character (typewriter) without layout shift, once per panel.
-  function typeOnce(id: string, container: HTMLElement) {
-    if (typed.has(id)) return;
-    typed.add(id);
+  // Reveal character-by-character (typewriter) without layout shift.
+  function typeOut(container: HTMLElement) {
     if (reduceMotion.matches) return;
 
     const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
@@ -234,7 +231,7 @@ const contact = social.map((s) => ({
     sidePanels.forEach((p) => (p.hidden = p !== panel));
     if (watermark) watermark.textContent = id;
     railBtns.forEach((b) => b.setAttribute('aria-current', String(b.dataset.railExpand === id)));
-    typeOnce(id, panel);
+    typeOut(panel);
   }
 
   sideTabs.forEach((t) => t.addEventListener('click', () => selectPanel(t.dataset.sideTab)));

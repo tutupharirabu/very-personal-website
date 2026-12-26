@@ -208,7 +208,7 @@ Editor terasa cepat karena yang dipakai terus-menerus tetap instan. Yang bergera
 
 | Gerak | Nilai | Tempat |
 |---|---|---|
-| Typewriter panel Profile dan Contact | 1200ms, kecepatan tetap | `typeOnce()` di `Sidebar.astro` |
+| Typewriter panel Profile dan Contact | 1200ms, kecepatan tetap | `typeOut()` di `Sidebar.astro` |
 | Buka/tutup sidebar di desktop | 250ms buka, 200ms tutup, `cubic-bezier(0.32, 0.72, 0, 1)` | `slideEditor()` di `EditorShell.astro` |
 | Panah rail berbalik | 200ms `cubic-bezier(0.23, 1, 0.32, 1)` | `.side-rail__chev` |
 | Garis aktif Profile/Contact meluncur | 180ms `cubic-bezier(0.645, 0.045, 0.355, 1)` | `.side-tabs::after` |
@@ -223,8 +223,8 @@ Editor terasa cepat karena yang dipakai terus-menerus tetap instan. Yang bergera
 
 - **Typewriter mengetik per huruf secara berurutan**, bukan sapuan dan bukan semua kata sekaligus. Ruangnya sudah terisi sejak awal, jadi panel tidak membesar selama mengetik. Kecepatannya sedang.
   <!-- 2026-07-22: "Jadinya tidak membuat space profile dan contact dari kecil ke besar", "terlalu cepat susun 0,75 s gitu lah atau yang menurutmu pas gitu tidak terlalu cepat pun tidak terlalu lambat", "jangan semuanya kata sekaligus di render", "effect typewriting nya bisa cek di website referensi ini https://finethought.com.au/project/arthur-g" -->
-- **Typewriter diputar sekali per panel selama halaman terbuka.** Setelah itu panel tampil langsung, dan teks aslinya dikembalikan ke DOM.
-  <!-- 2026-12-26: "typewriternya sekali per panel boleh kok" -->
+- **Typewriter diputar setiap kali berpindah antara Profile dan Contact.** Setelah selesai, teks aslinya dikembalikan ke DOM.
+  <!-- 2026-12-26: "ini typewriternya setiap kali berpindah profile dan contact gapapa", menggantikan "sekali per panel" -->
 - Typewriter hanya untuk panel sidebar. Isi file tampil langsung.
 - **Sidebar punya gerak saat dibuka, ditutup, dan dipakai.**
   <!-- 2026-12-26: "itu sidebarnya tidak punya animasi apa apa ya, coba cek dan terapkan" -->
