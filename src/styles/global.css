@@ -601,10 +601,13 @@ a {
   white-space: nowrap;
   z-index: 0;
 }
+/* One per split pane, sized by the file's width so it never crosses into the next pane. */
 .inline-watermark {
   position: absolute;
   right: 2%;
-  font-size: clamp(6rem, 16vw, 16rem);
+  bottom: 0;
+  font-size: clamp(6rem, 13cqi, 13rem);
+  line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.05em;
   color: var(--text-strong);
@@ -615,7 +618,13 @@ a {
   z-index: 0;
 }
 
+.inline-watermark--long {
+  font-size: clamp(4rem, 8cqi, 8rem);
+}
+
+/* Content follows the file's width, not the window's: collapsing the sidebar changes it. */
 .file {
+  container-type: inline-size;
   position: relative;
   z-index: 1;
   padding: 1.25rem 0 4rem;
@@ -644,8 +653,12 @@ a {
   display: grid;
   grid-template-columns: var(--gutter) minmax(0, 1fr);
   column-gap: 1.5rem;
-  align-items: start;
+  align-items: baseline;
   padding: 0 1.25rem;
+}
+/* An image has no text baseline, so its number would drop to the bottom edge. */
+.line:has(img) {
+  align-items: start;
 }
 .line::before {
   counter-increment: line;
@@ -654,7 +667,6 @@ a {
   text-align: right;
   font-variant-numeric: tabular-nums;
   font-size: 12px;
-  padding-top: 0.28em;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -675,19 +687,22 @@ a {
   height: 1.6em;
 }
 .line--pad {
-  height: 0.9rem;
+  height: 1rem;
+  align-items: center;
 }
 
 /* Code content primitives */
 .code-title {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-size: clamp(2.25rem, 5cqi, 3.75rem);
   font-weight: 700;
   color: var(--text-strong);
-  letter-spacing: -0.02em;
-  line-height: 1.02;
-  margin: 0.3rem 0;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0.5rem 0;
 }
 .code-sub {
+  display: block;
+  margin-bottom: 0.5rem;
   color: var(--muted);
   font-size: 13px;
 }
@@ -696,24 +711,38 @@ a {
 }
 .code-key {
   color: var(--syntax-key);
+  font-weight: 400;
 }
 .code-str {
   color: var(--syntax-string);
 }
 .code-divider {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 1ch;
   color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
+}
+.code-divider::after {
+  content: '';
+  flex: 1;
+  min-width: 2rem;
+  border-top: 1px solid var(--deco);
 }
 .code-h {
   color: var(--text-strong);
   font-weight: 600;
   font-size: 1rem;
+  text-wrap: balance;
 }
 .code-p {
   color: var(--text);
   max-width: 68ch;
+  text-wrap: pretty;
+}
+/* The main read of a file; plain .code-p is for supporting text. */
+.code-p--lead {
+  font-size: 1rem;
+  max-width: 65ch;
 }
 .code-muted {
   color: var(--muted);
@@ -725,15 +754,56 @@ a {
   text-decoration: underline;
 }
 
-/* two-column description + metadata row */
-.code-cols {
+/* Allowlist: one row per category, its tools side by side */
+.allow {
+  display: grid;
+  gap: 0.25rem 2rem;
+  font-size: 1rem;
+}
+.allow__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+.allow__tools li {
+  white-space: nowrap;
+}
+.allow__tools li::before {
+  content: '✓ ';
+  content: '✓ ' / '';
+  color: var(--syntax-comment);
+}
+@container (min-width: 700px) {
+  .allow {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+/* Split editor: two numbered panes. */
+.split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
+  row-gap: 2rem;
 }
-@media (min-width: 1024px) {
-  .code-cols {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+.split > div {
+  position: relative;
+}
+@container (min-width: 1080px) {
+  .split {
+    grid-template-columns: minmax(0, min(60%, 50rem)) minmax(0, 1fr);
+  }
+  .split--even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split:not(.split--even) .split__side {
+    --gutter: 1.5rem;
+  }
+  .split__side {
+    border-left: 1px solid var(--border);
+  }
+  .split:not(.split--even) .split__side .line {
+    column-gap: 1rem;
   }
 }
 .readme-photo {
@@ -756,22 +826,15 @@ a {
     max-width: 220px;
   }
 }
-.meta-block + .meta-block {
-  margin-top: 0.9rem;
-}
-.meta-label {
-  color: var(--text-strong);
-  font-weight: 600;
-}
-.meta-value {
-  color: var(--text);
-}
 .role-item {
   color: var(--text);
   max-width: 70ch;
+  padding-left: 2ch;
+  text-indent: -2ch;
+  text-wrap: pretty;
 }
 .role-item::before {
-  content: '— ';
+  content: '* ';
   color: var(--muted);
 }
 
@@ -779,6 +842,7 @@ a {
    Browser preview mockup
    ============================================================ */
 .browser {
+  max-width: 40rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
@@ -827,26 +891,75 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
-@media (min-width: 768px) {
+@container (min-width: 700px) {
   .shots {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .shots--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shots--phone {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
+@container (min-width: 1080px) {
+  .shots--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* A screenshot card: cropped from the top to one frame so cards line up; the link
+   opens all of it. */
 .shot {
+  display: block;
+  max-width: 40rem;
   border: 1px solid var(--border);
   border-radius: 6px;
   overflow: hidden;
   background: var(--bg-inset);
 }
+.shots .shot {
+  max-width: none;
+}
 .shot img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: top;
 }
-.shot figcaption {
+.shots--phone .shot img {
+  aspect-ratio: 1 / 2;
+}
+.shot__caption {
+  display: block;
   padding: 6px 8px;
   font-size: 12px;
   color: var(--muted);
+}
+
+.shot:hover {
+  border-color: var(--muted);
+}
+.shot:hover .shot__caption {
+  color: var(--text-strong);
+}
+
+/* Label and value pairs */
+.facts > div {
+  display: grid;
+  grid-template-columns: var(--label, 20ch) minmax(0, 1fr);
+  gap: 1ch;
+}
+.facts > div + div {
+  margin-top: 0.25rem;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: break-word;
 }
 
 /* ============================================================
@@ -1044,9 +1157,6 @@ a {
     column-gap: 0.9rem;
     padding: 0 0.85rem;
   }
-  .code-cols {
-    gap: 1.25rem;
-  }
 }
 
 /* ---- Mobile refinements (≤ 600px): tighter spacing, scrollable tabs ---- */
@@ -1076,13 +1186,6 @@ a {
   }
   .file {
     padding: 1rem 0 3rem;
-  }
-  .code-p,
-  .code-h,
-  .code-title,
-  .code-sub,
-  .code-comment {
-    padding: 0 0.25rem;
   }
   .line {
     padding: 0 0.75rem;
