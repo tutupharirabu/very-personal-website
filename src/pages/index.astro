@@ -11,23 +11,21 @@ import StackFile from '@/components/ide/files/StackFile.astro';
 import CertificationsFile from '@/components/ide/files/CertificationsFile.astro';
 import MusicToggle from '@/components/MusicToggle.astro';
 import { projects } from '@/data/projects.js';
+import { playground } from '@/data/playground.js';
 
 const projectMeta: Record<string, { filename: string; accent: string; watermark: string }> = {
   eiger: { filename: 'eiger.js', accent: '#ce9178', watermark: '404' },
   trackit: { filename: 'trackit.js', accent: '#c586c0', watermark: '404' },
   'matchako-landing-page': { filename: 'matchako.js', accent: '#6bcb77', watermark: 'Astro' },
   'spacerent-btp': { filename: 'spacerent.js', accent: '#4e94ce', watermark: 'Nuxt' },
+  tandurasa: { filename: 'tandurasa.js', accent: '#f472b6', watermark: 'Svelte' },
+  'stellar-express': { filename: 'stellar-express.js', accent: '#7dd3fc', watermark: 'Three' },
 };
 
 const files: FileMeta[] = [
   { id: 'readme', filename: 'readme.js', accent: '#4e94ce', watermark: 'zara' },
-  ...projects.map((p) => ({
-    id: p.slug,
-    filename: projectMeta[p.slug].filename,
-    accent: projectMeta[p.slug].accent,
-    watermark: projectMeta[p.slug].watermark,
-    group: 'projects',
-  })),
+  ...projects.map((p) => ({ id: p.slug, ...projectMeta[p.slug], group: 'projects' })),
+  ...playground.map((p) => ({ id: p.slug, ...projectMeta[p.slug], group: 'playground' })),
   { id: 'experience', filename: 'experience.js', accent: '#dcdcaa', watermark: '' },
   { id: 'stack', filename: 'stack.js', accent: '#34d399', watermark: 'stack' },
   { id: 'certifications', filename: 'certs.js', accent: '#fbbf24', watermark: 'certs' },
@@ -41,7 +39,7 @@ const written = projects.filter((p) => !p.empty).map((p) => ({ id: p.slug, filen
     <Fragment slot="files">
       <div class="file" data-file="readme" role="tabpanel" id="panel-readme" aria-labelledby="tab-readme" tabindex="0"><ReadmeFile /></div>
       {
-        projects.map((p) => (
+        [...projects, ...playground].map((p) => (
           <template data-file-tpl={p.slug}>
             {p.empty ? <NotFoundFile filename={projectMeta[p.slug].filename} others={written} /> : <ProjectFile project={p} />}
           </template>

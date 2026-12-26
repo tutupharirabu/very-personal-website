@@ -9,7 +9,7 @@ interface Props {
 const { files } = Astro.props;
 
 const readmeFile = files.find((f) => f.id === 'readme');
-const projectsFiles = files.filter((f) => f.group === 'projects');
+const folders = ['projects', 'playground'].map((name) => ({ name, files: files.filter((f) => f.group === name) }));
 const otherFiles = files.filter((f) => !f.group && f.id !== 'readme');
 
 const strip = (s: string) =>
@@ -119,7 +119,7 @@ const contact = social.map((s) => ({
   <!-- File explorer: click a file to open it as a tab -->
   <div class="side-explorer">
     <div class="side-explorer__head" id="explorer-title">Explorer</div>
-    <nav class="tree" aria-labelledby="explorer-title" style={`--rows:${files.length + 1}`}>
+    <nav class="tree" aria-labelledby="explorer-title" style={`--rows:${files.length + folders.length}`}>
       <div class="tree__root">zara/</div>
       {
         readmeFile && (
@@ -129,26 +129,30 @@ const contact = social.map((s) => ({
           </button>
         )
       }
-      <div class="tree-folder" data-collapsed="false">
-        <button class="tree-folder__label" aria-expanded="true">
-          <svg class="tree-folder__chev" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <span>projects/</span>
-        </button>
-        <div class="tree-folder__items">
-          <div>
-            {
-              projectsFiles.map((f) => (
-                <button class="tree-item" data-file-open={f.id}>
-                  <span class="tree-item__dot" style={`--tree-accent:${f.accent}`} />
-                  <span class="tree-item__name">{f.filename}</span>
-                </button>
-              ))
-            }
+      {
+        folders.map((folder) => (
+          <div class="tree-folder" data-collapsed="false">
+            <button class="tree-folder__label" aria-expanded="true">
+              <svg class="tree-folder__chev" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span>{folder.name}/</span>
+            </button>
+            <div class="tree-folder__items">
+              <div>
+                {
+                  folder.files.map((f) => (
+                    <button class="tree-item" data-file-open={f.id}>
+                      <span class="tree-item__dot" style={`--tree-accent:${f.accent}`} />
+                      <span class="tree-item__name">{f.filename}</span>
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        ))
+      }
       {
         otherFiles.map((f) => (
           <button class="tree-item" data-file-open={f.id}>
@@ -170,13 +174,10 @@ const contact = social.map((s) => ({
   const watermark = document.getElementById('side-watermark');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const typed = new Set<string>();
   let finishTyping = () => {};
 
-  // Reveal character-by-character (typewriter) without layout shift, once per panel.
-  function typeOnce(id: string, container: HTMLElement) {
-    if (typed.has(id)) return;
-    typed.add(id);
+  // Reveal character-by-character (typewriter) without layout shift.
+  function typeOut(container: HTMLElement) {
     if (reduceMotion.matches) return;
 
     const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
@@ -234,7 +235,7 @@ const contact = social.map((s) => ({
     sidePanels.forEach((p) => (p.hidden = p !== panel));
     if (watermark) watermark.textContent = id;
     railBtns.forEach((b) => b.setAttribute('aria-current', String(b.dataset.railExpand === id)));
-    typeOnce(id, panel);
+    typeOut(panel);
   }
 
   sideTabs.forEach((t) => t.addEventListener('click', () => selectPanel(t.dataset.sideTab)));

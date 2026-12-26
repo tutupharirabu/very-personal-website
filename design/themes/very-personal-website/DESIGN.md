@@ -139,7 +139,8 @@ Urutan tumpukan: watermark 0, isi 1, bilah HP 20, tombol musik 30, scrim 40, dra
 - **Proyek yang belum ditulis tetap muncul di explorer dan membuka halaman 404.** Cukup `{ slug, empty: true }` di `projects.js`. `NotFoundFile` berisi judul, `// 404: <file> is still empty`, tautan ke proyek yang sudah jadi, dan ilustrasi di panel kanan.
   <!-- 2026-12-26: "tambahkan dulu eiger.js dan trackit.js tapi isinya kosongkan dulu saja dengan 404 error page dengan yang disesuaikan dengan style page ku" -->
 - Ilustrasi 404 (`iso-404.js`) adalah tiga tombol keyboard isometrik. Garis `--text`, muka tombol memakai token latar, dan hanya angka 0 yang memakai `--accent`. Setiap frame diproyeksikan ulang dari 3D, jadi jangan memutar atau menskalakannya dengan CSS.
-- Screenshot diambil dari halaman publik tanpa data orang sungguhan.
+- File `playground/` memakai tata letak yang sama tapi lebih pendek: `// How it works` menggantikan Challenge, tanpa Role, Timeline, Discovery, dan Summary, plus tautan Source ke repo publiknya. Isinya tiga layar desktop dan enam layar HP.
+- Screenshot diambil dari halaman publik tanpa data orang sungguhan. Di Stellar Express, hanya foto berkredit NASA yang ditampilkan, karena banyak foto lain di arsipnya punya hak cipta.
 
 ```astro
 <!-- Benar: potongan seragam, bisa dibuka utuh, dan file aslinya tidak terbit -->
@@ -157,7 +158,7 @@ Urutan tumpukan: watermark 0, isi 1, bilah HP 20, tombol musik 30, scrim 40, dra
 |---|---|---|
 | `readme.js` | Foto, judul, dan perkenalan | Kabar 2026 dan highlight |
 | `experience.js` | Pekerjaan | Usaha. Judul file berada di atas kedua panel |
-| `projects/*.js` | Gambar utama dan fakta; Discovery | Overview dan Challenge; Summary. Sama lebar |
+| `projects/*.js`, `playground/*.js` | Gambar utama dan fakta; Discovery | Overview dan Challenge; Summary. Sama lebar |
 | `certs.js` | Sertifikat terbaru | Sertifikat berikutnya. Memakai `.split--even`, dua panel sama lebar untuk isi yang setara |
 
 - Pakai split hanya kalau isinya memang punya dua kelompok.
@@ -208,7 +209,7 @@ Editor terasa cepat karena yang dipakai terus-menerus tetap instan. Yang bergera
 
 | Gerak | Nilai | Tempat |
 |---|---|---|
-| Typewriter panel Profile dan Contact | 1200ms, kecepatan tetap | `typeOnce()` di `Sidebar.astro` |
+| Typewriter panel Profile dan Contact | 1200ms, kecepatan tetap | `typeOut()` di `Sidebar.astro` |
 | Buka/tutup sidebar di desktop | 250ms buka, 200ms tutup, `cubic-bezier(0.32, 0.72, 0, 1)` | `slideEditor()` di `EditorShell.astro` |
 | Panah rail berbalik | 200ms `cubic-bezier(0.23, 1, 0.32, 1)` | `.side-rail__chev` |
 | Garis aktif Profile/Contact meluncur | 180ms `cubic-bezier(0.645, 0.045, 0.355, 1)` | `.side-tabs::after` |
@@ -223,8 +224,8 @@ Editor terasa cepat karena yang dipakai terus-menerus tetap instan. Yang bergera
 
 - **Typewriter mengetik per huruf secara berurutan**, bukan sapuan dan bukan semua kata sekaligus. Ruangnya sudah terisi sejak awal, jadi panel tidak membesar selama mengetik. Kecepatannya sedang.
   <!-- 2026-07-22: "Jadinya tidak membuat space profile dan contact dari kecil ke besar", "terlalu cepat susun 0,75 s gitu lah atau yang menurutmu pas gitu tidak terlalu cepat pun tidak terlalu lambat", "jangan semuanya kata sekaligus di render", "effect typewriting nya bisa cek di website referensi ini https://finethought.com.au/project/arthur-g" -->
-- **Typewriter diputar sekali per panel selama halaman terbuka.** Setelah itu panel tampil langsung, dan teks aslinya dikembalikan ke DOM.
-  <!-- 2026-12-26: "typewriternya sekali per panel boleh kok" -->
+- **Typewriter diputar setiap kali berpindah antara Profile dan Contact.** Setelah selesai, teks aslinya dikembalikan ke DOM.
+  <!-- 2026-12-26: "ini typewriternya setiap kali berpindah profile dan contact gapapa", menggantikan "sekali per panel" -->
 - Typewriter hanya untuk panel sidebar. Isi file tampil langsung.
 - **Sidebar punya gerak saat dibuka, ditutup, dan dipakai.**
   <!-- 2026-12-26: "itu sidebarnya tidak punya animasi apa apa ya, coba cek dan terapkan" -->

@@ -28,15 +28,23 @@ const phones = project.gallery.filter(isPhone);
       <Line pad />
       <Line>
         <dl class="facts" style="--label:10ch">
-          <div><dt>Role</dt><dd>{project.myRole}</dd></div>
+          {project.myRole && <div><dt>Role</dt><dd>{project.myRole}</dd></div>}
           <div><dt>Year</dt><dd>{project.year}</dd></div>
-          <div><dt>Timeline</dt><dd>{project.timeline}</dd></div>
+          {project.timeline && <div><dt>Timeline</dt><dd>{project.timeline}</dd></div>}
           <div><dt>Stack</dt><dd>{project.techStack}</dd></div>
           {
             project.link && (
               <div>
                 <dt>Website</dt>
                 <dd><a class="code-link" href={project.link} target="_blank" rel="noopener noreferrer">{domain} ↗</a></dd>
+              </div>
+            )
+          }
+          {
+            project.repo && (
+              <div>
+                <dt>Source</dt>
+                <dd><a class="code-link" href={project.repo} target="_blank" rel="noopener noreferrer">{project.repo.replace('https://', '')} ↗</a></dd>
               </div>
             )
           }
@@ -50,9 +58,9 @@ const phones = project.gallery.filter(isPhone);
       <Line pad />
       <Line><p class="code-p rich" set:html={project.context} /></Line>
       <Line pad />
-      <Line><h3 class="code-divider">// Challenge</h3></Line>
-      <Line pad />
-      <Line><p class="code-p rich" set:html={project.challenge} /></Line>
+      <Line><h3 class="code-divider">// {project.challenge ? 'Challenge' : 'How it works'}</h3></Line>
+      {project.challenge && <Fragment><Line pad /><Line><p class="code-p rich" set:html={project.challenge} /></Line></Fragment>}
+      {project.howItWorks?.map((h: string) => <Fragment><Line pad /><Line><p class="role-item rich" set:html={h} /></Line></Fragment>)}
     </div>
   </div>
   <Line pad />
@@ -75,25 +83,31 @@ const phones = project.gallery.filter(isPhone);
       </Fragment>
     )
   }
-  <Line pad />
-  <div class="split split--even">
-    <div>
-      <Line><h3 class="code-divider">// Discovery</h3></Line>
-      {
-        project.discovery.map((d: string) => (
-          <Fragment>
+  {
+    project.discovery && (
+      <Fragment>
+        <Line pad />
+        <div class="split split--even">
+          <div>
+            <Line><h3 class="code-divider">// Discovery</h3></Line>
+            {
+              project.discovery.map((d: string) => (
+                <Fragment>
+                  <Line pad />
+                  <Line><p class="role-item rich" set:html={d} /></Line>
+                </Fragment>
+              ))
+            }
+          </div>
+          <div class="split__side">
+            <Line><h3 class="code-divider">// Summary</h3></Line>
             <Line pad />
-            <Line><p class="role-item rich" set:html={d} /></Line>
-          </Fragment>
-        ))
-      }
-    </div>
-    <div class="split__side">
-      <Line><h3 class="code-divider">// Summary</h3></Line>
-      <Line pad />
-      <Line><p class="code-p code-p--lead rich" set:html={project.summary} /></Line>
-    </div>
-  </div>
+            <Line><p class="code-p code-p--lead rich" set:html={project.summary} /></Line>
+          </div>
+        </div>
+      </Fragment>
+    )
+  }
   <Line pad />
   <AsciiBand rows={3} seed={5} />
 </div>
