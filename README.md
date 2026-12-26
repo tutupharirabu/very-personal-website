@@ -34,7 +34,7 @@ src/
       Line.astro          one numbered code line (CSS-counter gutter)
       AsciiBand.astro     decorative numbered "comment" lines
       BrowserFrame.astro  mock browser window around a screenshot
-      files/              ReadmeFile, ProjectFile (reused x5), ExperienceFile, StackFile, CertificationsFile
+      files/              ReadmeFile, ProjectFile (one component for every project), ExperienceFile, StackFile, CertificationsFile
     MusicToggle.astro     floating ambient-audio control
   pages/index.astro       registers the files and composes the editor
   assets/                 images + audio (processed by Astro)
