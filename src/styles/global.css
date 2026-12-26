@@ -945,6 +945,152 @@ a {
   color: var(--text-strong);
 }
 
+/* The full image in a dialog (Viewer.astro). The dialog fills the screen so the step
+   buttons stay put while the window inside it resizes to fit each image. */
+.viewer {
+  --across: 100vw - 2rem - 2 * (44px + 1rem);
+  --down: 100dvh - 2rem;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 1rem;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 1rem;
+  align-items: center;
+  overflow: hidden;
+  color: var(--text);
+  background: none;
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    display 150ms allow-discrete,
+    overlay 150ms allow-discrete;
+}
+.viewer::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    display 150ms allow-discrete,
+    overlay 150ms allow-discrete;
+}
+.viewer__window {
+  grid-column: 2;
+  justify-self: center;
+  width: max(
+    min(var(--across), (var(--down) - 48px) * var(--ratio, 1), var(--w, 100vw)),
+    min(var(--across), 18rem)
+  );
+  max-height: calc(var(--down));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  transform: scale(0.97);
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.viewer[open] {
+  display: grid;
+  opacity: 1;
+}
+.viewer[open]::backdrop {
+  opacity: 1;
+}
+.viewer[open] .viewer__window {
+  transform: none;
+}
+.viewer[open],
+.viewer[open]::backdrop,
+.viewer[open] .viewer__window {
+  transition-duration: 200ms;
+}
+@starting-style {
+  .viewer[open],
+  .viewer[open]::backdrop {
+    opacity: 0;
+  }
+  .viewer[open] .viewer__window {
+    transform: scale(0.97);
+  }
+}
+.viewer__step {
+  color: var(--text-strong);
+  background: var(--bg-bar);
+  border: 1px solid var(--border);
+}
+.viewer__step:hover {
+  background: var(--bg-active);
+}
+.viewer__step[hidden] {
+  display: none;
+}
+/* No room beside the image: the buttons go below it, at the bottom of the screen. */
+@media (max-width: 860px) {
+  .viewer {
+    --across: 100vw - 2rem;
+    --down: 100dvh - 2rem - 44px - 0.75rem;
+    grid-template: minmax(0, 1fr) 44px / 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .viewer__window {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .viewer__step {
+    grid-row: 2;
+    width: 100%;
+  }
+}
+/* On phones the document scrolls, and would keep scrolling behind the dialog. */
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+.viewer__bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 45px;
+  padding: 0 0 0 12px;
+  font-size: 12px;
+  background: var(--bg-bar);
+  border-bottom: 1px solid var(--border);
+}
+.viewer__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.viewer__count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.viewer__open {
+  flex-shrink: 0;
+  padding: 12px 4px;
+  color: var(--accent);
+}
+.viewer__open:hover {
+  text-decoration: underline;
+}
+.viewer__bar .icon-btn {
+  flex-shrink: 0;
+  font-size: 18px;
+}
+/* The thumbnail stands in until the full image has loaded. */
+.viewer__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-size: 100% 100%;
+}
+
 /* Label and value pairs */
 .facts > div {
   display: grid;
@@ -1221,6 +1367,14 @@ a {
   .side-rail__btn:active,
   .side-close:active {
     transform: none;
+  }
+  .viewer__window {
+    transform: none;
+  }
+  @starting-style {
+    .viewer[open] .viewer__window {
+      transform: none;
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 860px) {

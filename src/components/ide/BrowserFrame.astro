@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 // A mock browser window framing a screenshot (the "live preview" look).
-// The screenshot opens in full in a new tab.
+// The screenshot opens in full in Viewer.astro.
 interface Props {
   src: ImageMetadata;
   alt: string;
@@ -21,7 +21,7 @@ const large = await getImage({ src, width });
     <span class="dot dot--g"></span>
     {url && <span class="browser__url">{url}</span>}
   </div>
-  <a href={large.src} target="_blank" rel="noopener noreferrer">
+  <a href={large.src} data-viewer aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
     <Image
       class="browser__img"
       src={src}

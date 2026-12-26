@@ -1,4 +1,6 @@
 ---
+import Viewer from '@/components/ide/Viewer.astro';
+
 export interface FileMeta {
   id: string;
   filename: string;
@@ -62,6 +64,8 @@ const metaJson = JSON.stringify(
     </div>
   </div>
 </div>
+
+<Viewer />
 
 <script type="application/json" id="files-meta" set:html={metaJson}></script>
 
