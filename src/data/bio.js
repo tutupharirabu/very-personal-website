@@ -7,13 +7,13 @@ export const identity = {
 // "2026 update" section of readme.js.
 export const updateParagraphs = [
   '<strong>Degree unlocked</strong>, officially and enthusiastically in 2026.',
-  '<strong>Left the management side of things</strong> to follow what actually excites me. Currently going deeper into <strong>cybersecurity</strong>, following curiosity and gut feeling, one rabbit hole at a time. Also doing some <strong>very serious R&amp;D</strong> with <strong>“My Sunshine Honey ☀️🍯”</strong> on what the next chapter looks like, either <strong>business or life</strong>, probably both.',
+  '<strong>Left the management side of things</strong> to follow what actually excites me. These days that means <strong>product engineering</strong>, with <strong>DevSecOps</strong> as the rabbit hole I keep going back to. Also doing some <strong>very serious R&amp;D</strong> with <strong>“My Sunshine Honey ☀️🍯”</strong> on what the next chapter looks like, either <strong>business or life</strong>, probably both.',
   '<strong>Currently: figuring it out.</strong> But make it deliberate.',
 ];
 
 // Intro paragraphs (contain inline <strong> emphasis).
 export const heroParagraphs = [
-  `I'm diving deep into <strong>cybersecurity</strong> and <strong>DevSecOps</strong>: learning how systems think, how they break, and how to keep them safe. Currently looking for my next opportunity where I can put that mindset to work.`,
+  `I'm focused on <strong>product engineering</strong>: understanding what people need, then building it end to end. I'm also exploring <strong>DevSecOps</strong>, so what I build ships smoothly and stays secure. Currently looking for my next opportunity where I can put both to work.`,
   `Outside of tech, I run <strong>Arunika Gaming Shop</strong>, a digital game account store I've been building since 2021, and still have <strong>Matchako.dalamkampus</strong> close to heart, a matcha thing I helped build from the ground up. Different worlds, same mindset. <strong>Curiosity</strong>, <strong>systems thinking</strong>, and a bias for getting things done.`,
 ];
 
@@ -31,7 +31,7 @@ export const facts = [
     indent: true,
     lines: [
       '• System Analysis methodology',
-      '• Cybersecurity fundamentals',
+      '• Product engineering',
       '• DevSecOps practices',
       '• Multi-agent AI orchestration, building role-specific agents (marketing, HRD, ops) with fine-tuned prompts per position',
     ],
@@ -48,5 +48,5 @@ export const aboutHeadline = 'Why hello there!';
 export const aboutParagraphs = [
   'I believe that most problems, whether in code, business, or daily life, are really just systems waiting to be understood. That curiosity to figure out how things actually work, and why they sometimes don\u2019t, is what gets me going every day.',
   'I learn by doing and by getting close to the problem. That means sitting with business teams to understand their pain, tracing where systems break, and building solutions that fit the people using them. I move between tech and operations naturally, because to me they\u2019re just two sides of the same question.',
-  'Right now I\u2019m a fresh grad from Telkom University, actively looking for my next opportunity as a <strong>Fullstack Developer</strong> or in <strong>cybersecurity / DevSecOps</strong>. Outside of that, I run Arunika Gaming Shop and co-own matchako.dalamkampus. Different worlds, same approach.',
+  'Right now I\u2019m a fresh grad from Telkom University, actively looking for my next opportunity as a <strong>Fullstack Developer</strong> or <strong>Product Engineer</strong>, with a growing interest in <strong>DevSecOps</strong>. Outside of that, I run Arunika Gaming Shop and co-own matchako.dalamkampus. Different worlds, same approach.',
 ];

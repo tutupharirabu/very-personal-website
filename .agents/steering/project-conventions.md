@@ -34,8 +34,9 @@ Portofolio yang memperkenalkan Zara sebagai coder kepada perekrut dan calon reka
 
 ## Fakta diri
 
-- Sumbernya hanya `src/data/` dan ucapan user. Status saat ini: fresh graduate Telkom University yang mencari peluang sebagai Fullstack Developer atau di cybersecurity / DevSecOps. Sudah tidak bekerja di MatchaKo; jabatannya dulu ditulis IT Operations Manager, mengikuti LinkedIn. Sejak Agustus 2026 magang sebagai Developer Engineer di PT. Eigerindo Multi Produk Industri, menurut LinkedIn (https://id.linkedin.com/in/irfan-zharauri). Status "actively looking" tetap ditulis selama magang ini berjalan.
+- Sumbernya hanya `src/data/` dan ucapan user. Status saat ini: fresh graduate Telkom University yang mencari peluang sebagai Fullstack Developer atau Product Engineer. Product engineering adalah identitas utama, DevSecOps minat pendukung, dan cybersecurity tidak lagi ditulis sebagai minat. Sudah tidak bekerja di MatchaKo; jabatannya dulu ditulis IT Operations Manager, mengikuti LinkedIn. Sejak Agustus 2026 magang sebagai Developer Engineer di PT. Eigerindo Multi Produk Industri, menurut LinkedIn (https://id.linkedin.com/in/irfan-zharauri). Status "actively looking" tetap ditulis selama magang ini berjalan.
   <!-- 2026-12-26: "aku masih actively looking for my next opportunity", "IT Operation Manager yang matchako itu dong biar mirip dengan yang ada di linkedin" -->
+  <!-- 2026-12-27: "aku sudah tidak into ke cybersecurity, tapi masih mencoba devsecops dengan fokus ke product engineering", lalu "devsecops ke product engineering itu agak jauh ya keterhubungannya" -->
 - Detail pekerjaan di perusahaan hanya ditulis sebatas yang sudah tampil untuk umum. Sistem internalnya tidak disebut.
   <!-- 2026-07-22: "ga jadi IT System analyst lagi sekarang"; 2026-07-23: "tambahkan aku juga aktif mencari peluang jadi Fullstack Developer" -->
 - **Pencapaian ditulis percaya diri, tapi tidak melebihi kenyataan.** Pilih kata yang kuat untuk hal yang benar terjadi, dan jangan menambah skala, jumlah, atau istilah pendanaan.
