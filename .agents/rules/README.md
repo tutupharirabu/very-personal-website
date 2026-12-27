@@ -22,7 +22,7 @@ Pilih satu skill yang paling khusus. Tabel ini titik awal, bukan daftar larangan
 | Refactor tanpa mengubah perilaku | `safe-refactor` |
 | Validasi akhir | `verify-and-stop` |
 | Review kode | `code-review-expert` |
-| Audit UI/UX | `21st-ui-review`, `emil-ui-review` |
+| Audit UI/UX | `21st`, `emil-ui-review` |
 | Keyboard, fokus, dan ARIA tab atau tree | `better-accessibility` |
 | Tipografi | `emil-typography` |
 | Warna, kontras, token | `emil-color`, `better-colors` |
