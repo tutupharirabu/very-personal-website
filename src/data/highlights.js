@@ -13,6 +13,6 @@ export const highlights = [
   {
     metric: '2026',
     title: 'Fresh grad, new chapter',
-    body: 'Graduated from Telkom University and secured 3rd place at FYEP capstone with a compliance-driven security platform. Now actively looking for the next challenge in cybersecurity / DevSecOps.',
+    body: 'Graduated from Telkom University and secured 3rd place at FYEP capstone with a compliance-driven security platform. Now actively looking for the next challenge as a Fullstack Developer or Product Engineer.',
   },
 ];
