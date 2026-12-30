@@ -4,11 +4,11 @@ import tk_Dots from '@/assets/ProjectDetail/10/Dots.webp';
 import tk_Corner from '@/assets/ProjectDetail/10/Corner.webp';
 import tk_Picker from '@/assets/ProjectDetail/10/Picker.webp';
 
-// pdf-gate. Screens come from the local demo server with a sample certificate.
-import pg_Result from '@/assets/ProjectDetail/11/Result.webp';
-import pg_Upload from '@/assets/ProjectDetail/11/Upload.webp';
-import pg_Layers from '@/assets/ProjectDetail/11/Layers.webp';
-import pg_Rules from '@/assets/ProjectDetail/11/Rules.webp';
+// Aksadra. Screens come from the local demo server with a sample certificate.
+import ak_Result from '@/assets/ProjectDetail/11/Result.webp';
+import ak_Upload from '@/assets/ProjectDetail/11/Upload.webp';
+import ak_Layers from '@/assets/ProjectDetail/11/Layers.webp';
+import ak_Rules from '@/assets/ProjectDetail/11/Rules.webp';
 
 // Shown in this order in the explorer's tools/ folder.
 export const tools = [
@@ -38,16 +38,16 @@ export const tools = [
     ],
   },
   {
-    slug: 'pdf-gate',
-    title: 'pdf-gate',
+    slug: 'aksadra',
+    title: 'Aksadra',
     year: '2026',
     type: 'Developer Tool',
     lede: 'A dual-layer PDF validator for Indonesian formal documents. It checks the content against a document schema and verifies the digital signature, all locally without network access.',
     context:
       'Eight built-in schemas cover diplomas, transcripts, certificates, ID cards, family cards, birth certificates, driving licenses, and passports. Custom schemas can be registered, and a template PDF can generate one automatically. It runs as a CLI and as a JavaScript API.',
-    heroImage: pg_Result,
-    path: '~/tools/pdf-gate',
-    repo: 'https://github.com/tutupharirabu/pdf-gate',
+    heroImage: ak_Result,
+    path: '~/tools/aksadra',
+    repo: 'https://github.com/tutupharirabu/aksadra',
     techStack: 'Node.js, pdfjs-dist, Tesseract.js',
     howItWorks: [
       '<strong>Layer 1 checks the content:</strong> it finds the document type, checks word count and spatial layout, then matches the fields a schema requires.',
@@ -57,9 +57,9 @@ export const tools = [
       '<strong>Zero trust:</strong> no network calls, input sanitization, regex timeouts, and buffer zeroing after validation.',
     ],
     gallery: [
-      { src: pg_Upload, caption: 'validating a PDF in the demo' },
-      { src: pg_Layers, caption: 'content check and signature layers' },
-      { src: pg_Rules, caption: 'field rules for the certificate schema' },
+      { src: ak_Upload, caption: 'validating a PDF in the demo' },
+      { src: ak_Layers, caption: 'content check and signature layers' },
+      { src: ak_Rules, caption: 'field rules for the certificate schema' },
     ],
   },
 ];
