@@ -55,6 +55,8 @@ Aturan keamanan tidak kalah oleh preferensi gaya. Kalau kode dan dokumen berbeda
 ## Git
 
 - Kerjakan di branch, lalu buka PR ke `main`. Push langsung ke `main` ditolak.
+- Setelah PR di-merge, hapus branch lokal dan remote.
+  <!-- 2026-12-30: "oke hapus branchnya sekalian ya dan tanamkan jadi rules dong" -->
 - Format commit: `<type>(<scope>): <ringkas>` dalam bahasa Inggris. Scope yang sudah dipakai: `meta`, `ui`, `assets`.
 - Satu commit untuk satu tema besar. Perubahan yang tidak berkaitan tidak digabung.
 - Rencana dan catatan kerja agent (`plans/`, laporan audit, screenshot uji, folder memori agent) tidak masuk repo.
