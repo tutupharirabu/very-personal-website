@@ -36,7 +36,7 @@ design/themes/very-personal-website/DESIGN.md
 | Yang ditambah | Tempat |
 |---|---|
 | Teks, proyek, pengalaman, alat, sertifikat, kontak | `src/data/` |
-| Proyek baru | Objek di `projects.js`, atau `playground.js` untuk folder `playground/`, di posisi yang diminta user, gambar di `assets/ProjectDetail/<nomor>/`, lalu `projectMeta` di `index.astro` |
+| Proyek baru | Objek di `projects.js`, atau `playground.js` untuk folder `playground/`, atau `tools.js` untuk folder `tools/`, di posisi yang diminta user, gambar di `assets/ProjectDetail/<nomor>/`, lalu `projectMeta` di `index.astro` |
 | Jenis file baru | Komponen di `ide/files/`, entri di `files` dan `<template>` di `index.astro` |
 | Perilaku tab, sesi, tema, sidebar | `<script>` di `EditorShell.astro` |
 | Perilaku panel sidebar | `<script>` di `Sidebar.astro` |

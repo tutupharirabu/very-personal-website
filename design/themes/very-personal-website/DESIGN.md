@@ -140,6 +140,7 @@ Urutan tumpukan: watermark 0, isi 1, bilah HP 20, tombol musik 30, scrim 40, dra
   <!-- 2026-12-26: "tambahkan dulu eiger.js dan trackit.js tapi isinya kosongkan dulu saja dengan 404 error page dengan yang disesuaikan dengan style page ku" -->
 - Ilustrasi 404 (`iso-404.js`) adalah tiga tombol keyboard isometrik. Garis `--text`, muka tombol memakai token latar, dan hanya angka 0 yang memakai `--accent`. Setiap frame diproyeksikan ulang dari 3D, jadi jangan memutar atau menskalakannya dengan CSS.
 - File `playground/` memakai tata letak yang sama tapi lebih pendek: `// How it works` menggantikan Challenge, tanpa Role, Timeline, Discovery, dan Summary, plus tautan Source ke repo publiknya. Isinya tiga layar desktop dan enam layar HP.
+- File `tools/` memakai tata letak pendek yang sama dengan `playground/`, dengan tautan Source ke repo publiknya. Screenshot-nya layar desktop, karena alatnya berjalan di development.
 - Screenshot diambil dari halaman publik tanpa data orang sungguhan. Di Stellar Express, hanya foto berkredit NASA yang ditampilkan, karena banyak foto lain di arsipnya punya hak cipta.
 
 ```astro
@@ -158,7 +159,7 @@ Urutan tumpukan: watermark 0, isi 1, bilah HP 20, tombol musik 30, scrim 40, dra
 |---|---|---|
 | `readme.js` | Foto, judul, dan perkenalan | Kabar 2026 dan highlight |
 | `experience.js` | Pekerjaan | Usaha. Judul file berada di atas kedua panel |
-| `projects/*.js`, `playground/*.js` | Gambar utama dan fakta; Discovery | Overview dan Challenge; Summary. Sama lebar |
+| `projects/*.js`, `playground/*.js`, `tools/*.js` | Gambar utama dan fakta; Discovery | Overview dan Challenge; Summary. Sama lebar |
 | `certs.js` | Sertifikat terbaru | Sertifikat berikutnya. Memakai `.split--even`, dua panel sama lebar untuk isi yang setara |
 
 - Pakai split hanya kalau isinya memang punya dua kelompok.

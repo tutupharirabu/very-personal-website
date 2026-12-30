@@ -8,7 +8,7 @@ interface Props {
   project: any;
 }
 const { project } = Astro.props;
-const domain = project.link ? project.link.replace(/^https?:\/\//, '').replace(/\/$/, '') : `~/projects/${project.slug}`;
+const domain = project.link ? project.link.replace(/^https?:\/\//, '').replace(/\/$/, '') : (project.path ?? `~/projects/${project.slug}`);
 const isPhone = (g: any) => g.src.height > g.src.width;
 const screens = project.gallery.filter((g: any) => !isPhone(g));
 const phones = project.gallery.filter(isPhone);
