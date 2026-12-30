@@ -1152,18 +1152,21 @@ html:has(.viewer[open]) {
 }
 
 /* Label and value pairs */
+/* Flex rows, not grid: a nested grid lets the baseline-aligned line ignore wrapped rows. */
 .facts > div {
-  display: grid;
-  grid-template-columns: var(--label, 20ch) minmax(0, 1fr);
+  display: flex;
   gap: 1ch;
 }
 .facts > div + div {
   margin-top: 0.25rem;
 }
 .facts dt {
+  flex: 0 0 var(--label, 20ch);
   color: var(--muted);
 }
 .facts dd {
+  flex: 1 1 0;
+  min-width: 0;
   margin: 0;
   overflow-wrap: break-word;
 }

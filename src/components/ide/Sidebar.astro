@@ -9,7 +9,7 @@ interface Props {
 const { files } = Astro.props;
 
 const readmeFile = files.find((f) => f.id === 'readme');
-const folders = ['projects', 'playground'].map((name) => ({ name, files: files.filter((f) => f.group === name) }));
+const folders = ['projects', 'playground', 'tools'].map((name) => ({ name, files: files.filter((f) => f.group === name) }));
 const otherFiles = files.filter((f) => !f.group && f.id !== 'readme');
 
 const strip = (s: string) =>
